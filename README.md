@@ -2,7 +2,7 @@
 
 覆盖初一到初三 24 个核心知识模块的数学公式可视化互动学习工具。拖动、滑块、动画，让每个公式都看得见、摸得着。
 
-在线体验：**[https://labs.dev/](https://labs.dev/)**（部署后替换为实际链接）
+在线体验：**[https://lianghuang38085.github.io/math-visual-lab/](https://lianghuang38085.github.io/math-visual-lab/)**
 
 ## ✨ 特点
 
