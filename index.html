@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>数形实验室 · 初中数学公式可视化互动学习</title>
-<meta name="description" content="覆盖初一到初三 24 个核心知识模块的数学公式可视化互动学习：拖动、滑块、动画，让每个公式都看得见、摸得着。单文件离线可用。">
+<title>Lab Visual Matematika · Pembelajaran Interaktif Rumus Matematika SMP</title>
+<meta name="description" content="24 modul pembelajaran visual interaktif matematika SMP Kelas 7–9: geser titik, ubah slider, dan lihat animasi pembuktian rumus secara langsung. Dapat digunakan secara luring.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f46e5'/><text x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Georgia'>π</text></svg>">
 <style>
 /* ============================================================
-   数形实验室 · 设计系统
-   「实验室白 + 年级强调色」浅色 / 「深夜星空」深色
-   零外部依赖：全部使用系统字体，离线可用
+   Lab Visual Matematika · Sistem Desain
+   Tema Terang (Lab Putih) / Tema Gelap (Langit Malam)
+   Tanpa dependensi eksternal: font sistem, dapat digunakan luring
    ============================================================ */
 :root{
   --bg:#f4f6fb;
@@ -39,7 +39,7 @@
   --g9:#7c3aed;  --g9-t:rgba(124,58,237,.11);
   --sh-1:0 1px 2px rgba(29,36,51,.06),0 4px 16px rgba(29,36,51,.05);
   --sh-2:0 2px 6px rgba(29,36,51,.08),0 14px 34px rgba(29,36,51,.10);
-  --body:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Courier New",monospace;
   --math:Georgia,"Times New Roman","STIX Two Text",serif;
   --r-s:8px; --r-m:14px; --r-l:20px;
@@ -82,7 +82,7 @@ button{font-family:inherit;cursor:pointer}
 a{color:inherit}
 ::selection{background:var(--g8-t)}
 
-/* ---------- 顶栏 ---------- */
+/* ---------- Bilah Atas ---------- */
 .topbar{
   position:sticky;top:0;z-index:50;
   display:flex;align-items:center;gap:14px;flex-wrap:wrap;
@@ -124,7 +124,7 @@ a{color:inherit}
 }
 .icon-btn:hover{transform:translateY(-1px);box-shadow:var(--sh-1)}
 
-/* ---------- 主区布局 ---------- */
+/* ---------- Tata Letak Utama ---------- */
 .wrap{max-width:1180px;margin:0 auto;padding:26px clamp(14px,3vw,30px) 90px}
 .hero{margin:6px 0 34px;max-width:760px}
 .hero h1{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:.5px}
@@ -135,7 +135,7 @@ a{color:inherit}
 }
 .hero p{color:var(--ink-2);margin-top:8px;font-size:14.5px}
 
-/* ---------- 年级区块 ---------- */
+/* ---------- Bagian Kelas ---------- */
 .grade-sec{margin-bottom:56px}
 .grade-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid var(--line)}
 .grade-head .gname{font-size:22px;font-weight:800}
@@ -146,7 +146,7 @@ a{color:inherit}
 .grade-head .gfull{font-size:13px;color:var(--ink-3)}
 .grade-head .gprog{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
 
-/* ---------- 模块卡片 ---------- */
+/* ---------- Kartu Modul ---------- */
 .mod{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);
   box-shadow:var(--sh-1);margin-bottom:34px;overflow:hidden;
@@ -186,7 +186,7 @@ a{color:inherit}
 }
 @media (max-width:960px){.mod-body{grid-template-columns:1fr}}
 
-/* ---------- 可视化卡片 ---------- */
+/* ---------- Kartu Visualisasi ---------- */
 .viz-card{
   border:1px solid var(--line);border-radius:var(--r-m);
   background:var(--card-2);overflow:hidden;min-width:0;
@@ -239,10 +239,10 @@ a{color:inherit}
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ---------- 控件（滑块 / 分段） ---------- */
+/* ---------- Kontrol (Slider / Segmen) ---------- */
 .controls{padding:12px 14px;display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line)}
 .controls:empty{display:none}
-.ctl-row{display:grid;grid-template-columns:84px 1fr 58px;align-items:center;gap:10px}
+.ctl-row{display:grid;grid-template-columns:116px 1fr 62px;align-items:center;gap:10px}
 .ctl-row label{font-size:12.5px;color:var(--ink-2);font-weight:600}
 .ctl-row output{font-family:var(--mono);font-size:12.5px;color:var(--acc);text-align:right;font-weight:700}
 input[type=range]{
@@ -274,7 +274,7 @@ input[type=range]::-moz-range-thumb{
 .seg button:hover{border-color:var(--acc)}
 .seg button.on{background:var(--acc-t);border-color:var(--acc);color:var(--acc)}
 
-/* ---------- 侧栏 ---------- */
+/* ---------- Bilah Samping ---------- */
 .mod-side{display:flex;flex-direction:column;gap:12px;min-width:0}
 .formula{
   background:linear-gradient(135deg,var(--acc-t),transparent 70%),var(--card);
@@ -307,8 +307,8 @@ input[type=range]::-moz-range-thumb{
   padding:11px 14px;position:relative;
 }
 .tip::before{
-  content:"学习小提示";display:block;font-weight:700;color:var(--amber);
-  font-size:11.5px;letter-spacing:1.5px;margin-bottom:4px;
+  content:"Tips Belajar";display:block;font-weight:700;color:var(--amber);
+  font-size:11.5px;letter-spacing:1.2px;margin-bottom:4px;
 }
 .relate{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
 .rlabel{font-size:11.5px;color:var(--ink-3);letter-spacing:1px}
@@ -320,14 +320,14 @@ input[type=range]::-moz-range-thumb{
 .rchip:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
 .rchip.nav{font-weight:600;color:var(--acc);border-color:var(--acc);background:var(--acc-t)}
 
-/* ---------- 页脚 ---------- */
+/* ---------- Footer ---------- */
 footer{
   text-align:center;color:var(--ink-3);font-size:12.5px;
   padding:30px 16px 60px;border-top:1px solid var(--line);margin-top:20px;
 }
 footer b{color:var(--ink-2)}
 
-/* ---------- 自测输出 ---------- */
+/* ---------- Output Uji Mandiri ---------- */
 #selftest-out{
   display:none;font-family:var(--mono);font-size:12px;white-space:pre-wrap;
   background:#111;color:#7CFC00;padding:14px;border-radius:10px;margin:20px 0;
@@ -341,7 +341,7 @@ body.selftest #selftest-out{display:block}
   .hook{padding:6px 16px 0}
   .mod-body{padding:12px 16px 16px}
   .formula{font-size:17px;padding:13px 14px}
-  .ctl-row{grid-template-columns:70px 1fr 52px;gap:7px}
+  .ctl-row{grid-template-columns:92px 1fr 54px;gap:7px}
 }
 
 </style>
@@ -352,46 +352,46 @@ body.selftest #selftest-out{display:block}
   <a class="brand" href="#top">
     <span class="brand-mark">π</span>
     <span>
-      <span class="brand-name">数形实验室</span><br>
-      <span class="brand-sub">初中数学 · 看得见摸得着</span>
+      <span class="brand-name">Lab Visual Matematika</span><br>
+      <span class="brand-sub">Matematika SMP · Visual &amp; Interaktif</span>
     </span>
   </a>
   <nav class="grade-nav">
-    <a class="gnav" style="--gc:var(--g7)" data-g="g7" href="#grade-g7"><span class="dot"></span>初一 <span class="cnt">0/8</span></a>
-    <a class="gnav" style="--gc:var(--g8)" data-g="g8" href="#grade-g8"><span class="dot"></span>初二 <span class="cnt">0/8</span></a>
-    <a class="gnav" style="--gc:var(--g9)" data-g="g9" href="#grade-g9"><span class="dot"></span>初三 <span class="cnt">0/8</span></a>
+    <a class="gnav" style="--gc:var(--g7)" data-g="g7" href="#grade-g7"><span class="dot"></span>Kelas 7 <span class="cnt">0/8</span></a>
+    <a class="gnav" style="--gc:var(--g8)" data-g="g8" href="#grade-g8"><span class="dot"></span>Kelas 8 <span class="cnt">0/8</span></a>
+    <a class="gnav" style="--gc:var(--g9)" data-g="g9" href="#grade-g9"><span class="dot"></span>Kelas 9 <span class="cnt">0/8</span></a>
   </nav>
   <div class="top-actions">
-    <div class="total-ring" title="已掌握模块数">
+    <div class="total-ring" title="Jumlah modul yang sudah dikuasai">
       <svg class="ring" width="36" height="36" viewBox="0 0 36 36">
         <circle class="bg" cx="18" cy="18" r="15" stroke-width="4"></circle>
         <circle class="fg" id="totalRingFg" cx="18" cy="18" r="15" stroke-width="4" stroke="var(--g8)"></circle>
       </svg>
-      <span>掌握进度</span> <b id="totalCnt">0/24</b>
+      <span>Progres</span> <b id="totalCnt">0/24</b>
     </div>
-    <button class="icon-btn" id="themeBtn" title="切换主题">🌙</button>
+    <button class="icon-btn" id="themeBtn" title="Ganti tema">🌙</button>
   </div>
 </header>
 
 <div class="wrap">
   <div class="hero">
-    <h1>把公式<em>拖一拖</em>，数学就活了</h1>
-    <p>24 个可交互的知识模块，覆盖初一到初三核心内容：滑块改参数、拖点变图形、动画演证明。每个模块都有「随机」和「重置」按钮，学完记得点「标记掌握」记录进度。</p>
+    <h1>Geser rumusnya, <em>hidupkan</em> matematikanya</h1>
+    <p>24 modul pembelajaran interaktif yang mencakup materi inti SMP Kelas 7 hingga Kelas 9: ubah parameter lewat slider, geser titik bangun, dan tonton animasi pembuktian. Setiap modul dilengkapi tombol "Acak" dan "Reset", serta tombol "Tandai Kuasai" untuk mencatat progres belajarmu.</p>
   </div>
   <div id="selftest-out"></div>
   <main id="grades"></main>
 </div>
 
 <footer>
-  <b>数形实验室</b> · 单文件离线版 · 无外部依赖 · 进度保存在本地浏览器<br>
-  建议用法：先拖一拖、再猜一猜结果、最后用「随机」检验自己。
+  <b>Lab Visual Matematika</b> · Aplikasi interaktif satu berkas · Progres tersimpan di peramban lokal · <a href="https://app.devin.ai/sessions/2deeca22005742369eaeb9e71453a90e" target="_blank" rel="noopener">Minta perubahan</a><br>
+  Saran belajar: geser dan eksplorasi terlebih dahulu, tebak hasilnya, lalu uji pemahamanmu dengan tombol "Acak".
 </footer>
 
 <script>
 /* ================================================================
-   数形实验室 · 核心引擎
-   模块注册 / Canvas 舞台 / 绘图工具 / 拖拽 / 滑块 / 分段控件
-   双层学习进度 / 主题 / 路由 / 懒加载 / 自检
+   Lab Visual Matematika · Mesin Inti
+   Registrasi Modul / Kanvas / Alat Gambar / Seret / Slider / Segmen
+   Progres Belajar / Tema / Rute / Lazy Mount / Uji Mandiri
    ================================================================ */
 'use strict';
 const $  = (s, el) => (el || document).querySelector(s);
@@ -411,7 +411,7 @@ const rand    = (a, b) => a + Math.random() * (b - a);
 const randInt = (a, b) => Math.floor(rand(a, b + 1));
 const pick    = arr => arr[randInt(0, arr.length - 1)];
 
-/* ---------------- 调色板（读取 CSS 变量，切主题时失效缓存） ---------- */
+/* ---------------- Palet Warna (baca variabel CSS, reset cache saat ganti tema) ---------- */
 const CNAME = {
   ink:'--ink', ink2:'--ink-2', ink3:'--ink-3',
   card:'--card', card2:'--card-2', bg:'--bg',
@@ -420,7 +420,7 @@ const CNAME = {
   purple:'--purple', teal:'--teal', acc:'--acc',
 };
 let _pcache = null;
-let CUR_ACC = null; /* 当前绘制模块的强调色（由舞台在 redraw 时注入） */
+let CUR_ACC = null; /* Warna aksen modul aktif (disuntikkan saat redraw) */
 const C = name => {
   if (name === 'acc' && CUR_ACC) return CUR_ACC;
   if (!_pcache) {
@@ -441,7 +441,7 @@ const rgba = (name, a) => {
   return c;
 };
 
-/* ---------------- 主题 ---------------- */
+/* ---------------- Tema ---------------- */
 const Theme = {
   key: 'shapelab.theme',
   get() { return document.documentElement.dataset.theme; },
@@ -450,7 +450,7 @@ const Theme = {
     try { localStorage.setItem(this.key, t); } catch (e) {}
     _pcache = null;
     const b = $('#themeBtn');
-    if (b) { b.textContent = t === 'dark' ? '☀️' : '🌙'; b.title = t === 'dark' ? '切换到浅色模式' : '切换到深色模式'; }
+    if (b) { b.textContent = t === 'dark' ? '☀️' : '🌙'; b.title = t === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap'; }
     window.dispatchEvent(new Event('themechange'));
   },
   toggle() { this.set(this.get() === 'dark' ? 'light' : 'dark'); },
@@ -463,7 +463,7 @@ const Theme = {
   },
 };
 
-/* ---------------- 学习进度（双层：自动探索 + 手动标记掌握） ---------- */
+/* ---------------- Progres Belajar (eksplorasi otomatis + tandai kuasai manual) ---------- */
 const Progress = {
   key: 'shapelab.progress',
   data: { seen: [], done: [] },
@@ -509,13 +509,13 @@ function updateProgressUI() {
   for (const gid of ['g7', 'g8', 'g9']) {
     const [d, t] = Progress.stat(gid);
     const gc = $(`.gnav[data-g="${gid}"] .cnt`); if (gc) gc.textContent = `${d}/${t}`;
-    const gp = $(`#gprog-${gid}`); if (gp) gp.textContent = `已掌握 ${d} / ${t}`;
+    const gp = $(`#gprog-${gid}`); if (gp) gp.textContent = `Dikuasai ${d} / ${t}`;
   }
   $$('.master-btn').forEach(b => {
     const id = b.dataset.id;
     const on = Progress.isDone(id);
     b.classList.toggle('on', on);
-    b.innerHTML = on ? '✓ 已掌握' : '○ 标记掌握';
+    b.innerHTML = on ? '✓ Dikuasai' : '○ Tandai Kuasai';
   });
   $$('.mod').forEach(sec => {
     const id = sec.id.slice(2);
@@ -523,16 +523,16 @@ function updateProgressUI() {
   });
 }
 
-/* ---------------- 模块注册表 ---------------- */
+/* ---------------- Daftar Modul ---------------- */
 const MODULES = [];
 const GRADES = {
-  g7: { name: '初一', full: '七年级 · 从算术到代数', desc: '有理数、方程与坐标——把「数」和「形」第一次握在手里。' },
-  g8: { name: '初二', full: '八年级 · 数形结合', desc: '函数与几何并肩登场：滑块一动直线拐弯，顶点一拖定理浮现。' },
-  g9: { name: '初三', full: '九年级 · 综合冲刺', desc: '抛物线、圆与三角函数——中考压轴题的常客，都能随手把玩。' },
+  g7: { name: 'Kelas 7', full: 'SMP Kelas VII · Dari Aritmetika ke Aljabar', desc: 'Bilangan rasional, persamaan, sudut, dan koordinat — menyatukan angka dan bentuk untuk pertama kalinya.' },
+  g8: { name: 'Kelas 8', full: 'SMP Kelas VIII · Perpaduan Bilangan & Geometri', desc: 'Fungsi dan geometri tampil bersama: geser slider untuk memutar garis, seret titik untuk melihat teorema muncul.' },
+  g9: { name: 'Kelas 9', full: 'SMP Kelas IX · Pemantapan & Eksplorasi Lanjut', desc: 'Parabola, lingkaran, trigonometri, dan peluang — topik penting ujian yang kini bisa dieksplorasi langsung.' },
 };
 function regModule(def) { MODULES.push(def); }
 
-/* ---------------- Canvas 舞台工厂 ---------------- */
+/* ---------------- Pabrik Panggung Canvas ---------------- */
 function makeStage(canvas, stageEl) {
   const ctx = canvas.getContext('2d');
   const st = { ctx, canvas, el: stageEl, W: 0, H: 0, _drawFns: [], _raf: 0 };
@@ -562,7 +562,7 @@ function makeStage(canvas, stageEl) {
   return st;
 }
 
-/* ---------------- 绘图助手（像素坐标） ---------------- */
+/* ---------------- Alat Bantu Gambar (koordinat piksel) ---------------- */
 function drawKit(ctx) {
   return {
     line(x1, y1, x2, y2, o = {}) {
@@ -603,7 +603,7 @@ function drawKit(ctx) {
       ctx.globalAlpha = o.alpha ?? 1;
       ctx.stroke(); ctx.restore();
     },
-    /* 扇形（填充） */
+    /* Juring (isi) */
     sector(x, y, r, a0, a1, o = {}) {
       ctx.save(); ctx.beginPath(); ctx.moveTo(x, y);
       ctx.arc(x, y, r, a0, a1, !!o.ccw); ctx.closePath();
@@ -654,7 +654,7 @@ function drawKit(ctx) {
       ctx.lineTo(x2 - s * Math.cos(a + .42), y2 - s * Math.sin(a + .42));
       ctx.closePath(); ctx.fill(); ctx.restore();
     },
-    /* 角弧 + 标签 */
+    /* Busur sudut + label */
     angleMark(vx, vy, a0, a1, r, color, label, o = {}) {
       this.arc(vx, vy, r, a0, a1, { color, w: o.w || 2.5 });
       if (label) {
@@ -670,7 +670,7 @@ function drawKit(ctx) {
       this.poly([[x + ux, y + uy], [x + ux + vx, y + uy + vy], [x + vx, y + vy]],
         { stroke: true, close: false, color: color || C('ink3'), w: 1.4 });
     },
-    /* 平面直角坐标系：返回 world->screen 映射 */
+    /* Bidang Koordinat Kartesius: mengembalikan pemetaan world->screen */
     axes(o = {}) {
       const W = o.W, H = o.H;
       const pad = o.pad ?? 34;
@@ -706,7 +706,7 @@ function drawKit(ctx) {
   };
 }
 
-/* ---------------- 控件工厂 ---------------- */
+/* ---------------- Pabrik Kontrol ---------------- */
 function makeSlider(box, spec, onInput) {
   const row = document.createElement('div');
   row.className = 'ctl-row';
@@ -749,11 +749,11 @@ function makeSeg(box, options, onPick) {
   return { el: seg, get index() { return seg._index; }, set };
 }
 
-/* ---------------- 模块挂载 ---------------- */
+/* ---------------- Pemasangan Modul ---------------- */
 function relateChips(def) {
   const idx = MODULES.indexOf(def);
   const prev = MODULES[idx - 1], next = MODULES[idx + 1];
-  const short = t => t.length > 8 ? t.slice(0, 8) + '…' : t;
+  const short = t => t.length > 20 ? t.slice(0, 20) + '…' : t;
   let html = '';
   if (prev) html += `<a class="rchip nav" href="#m-${prev.id}">← ${short(prev.title)}</a>`;
   for (const rid of (def.relate || [])) {
@@ -776,7 +776,7 @@ function mountModule(def) {
     <span class="mod-no">${def.grade.toUpperCase()}·${def.no}</span>
     <h3>${def.title}</h3>
     <span class="mod-tags">${def.tags.map(t => `<span class="mtag">${t}</span>`).join('')}</span>
-    <button class="master-btn" data-id="${def.id}">○ 标记掌握</button>
+    <button class="master-btn" data-id="${def.id}">○ Tandai Kuasai</button>
   </header>
   <p class="hook">${def.hook}</p>
   <div class="mod-body">
@@ -784,11 +784,11 @@ function mountModule(def) {
       <div class="viz-bar">
         <span class="vz-title">${def.vizhint}</span>
         ${def.play ? `<button class="vbtn primary" data-act="play"><span class="ic">▶</span>${def.play}</button>` : ''}
-        <button class="vbtn" data-act="random" title="随机换一组数据"><span class="ic">🎲</span> 随机</button>
-        <button class="vbtn" data-act="reset" title="恢复初始状态"><span class="ic">↺</span> 重置</button>
+        <button class="vbtn" data-act="random" title="Ganti dengan data acak"><span class="ic">🎲</span> Acak</button>
+        <button class="vbtn" data-act="reset" title="Kembalikan ke kondisi awal"><span class="ic">↺</span> Reset</button>
       </div>
       <div class="viz-stage">
-        <canvas aria-label="${def.title}交互演示" role="img"></canvas>
+        <canvas aria-label="Simulasi interaktif ${def.title}" role="img"></canvas>
         <div class="hud"></div>
         <div class="toast" role="status"></div>
       </div>
@@ -799,14 +799,14 @@ function mountModule(def) {
       <div class="readout" hidden></div>
       <p class="explain">${def.explain}</p>
       <div class="tip">${def.tip}</div>
-      <nav class="relate"><span class="rlabel">关联导航 →</span>${relateChips(def)}</nav>
+      <nav class="relate"><span class="rlabel">Navigasi Terkait →</span>${relateChips(def)}</nav>
     </aside>
   </div>`;
 
   const stage = $('.viz-stage', sec), canvas = $('canvas', sec);
   const st = makeStage(canvas, stage);
   const g = drawKit(st.ctx);
-  /* 模块级强调色：从 section 的 --acc 解析，随主题刷新 */
+  /* Warna aksen modul: diambil dari --acc section, diperbarui saat tema berubah */
   st.accFn = () => {
     if (M._accTheme !== Theme.get() || !M._acc) {
       M._acc = getComputedStyle(sec).getPropertyValue('--acc').trim() || null;
@@ -814,7 +814,7 @@ function mountModule(def) {
     }
     return M._acc;
   };
-  /* 首次获得真实尺寸后重新初始化（挂载时元素可能尚未入 DOM） */
+  /* Inisialisasi ulang setelah mendapat ukuran asli (elemen mungkin belum masuk DOM saat mount) */
   st.onFirstSize = () => { try { def.reset(M); } catch (e) {} };
   let toastTimer = 0, toastEl = $('.toast', sec);
   let animId = 0;
@@ -846,7 +846,7 @@ function mountModule(def) {
     seg(options, onPick) {
       return makeSeg($('.controls', sec), options, i => { M.touched(); M.stopAnim(); onPick(i); });
     },
-    /* 工具栏自定义按钮 */
+    /* Tombol kustom bilah alat */
     btn(label, fn, cls = '') {
       const bar = $('.viz-bar', sec), ref = bar.querySelector('[data-act="random"]');
       const b = document.createElement('button');
@@ -860,7 +860,7 @@ function mountModule(def) {
       if (b) b.addEventListener('click', () => { M.touched(); fn(b); M.redraw(); });
       return b;
     },
-    /* 补间动画，返回取消函数；新动画自动取消旧动画 */
+    /* Animasi tween, mengembalikan fungsi batal; animasi baru otomatis membatalkan animasi lama */
     anim(dur, step, done) {
       const id = ++animId, t0 = performance.now();
       const loop = now => {
@@ -874,7 +874,7 @@ function mountModule(def) {
       return () => { if (id === animId) animId++; };
     },
     stopAnim() { animId++; },
-    /* 拖拽：hit(x,y)->obj|null；move(obj,x,y,isFirst)；up(obj) */
+    /* Seret: hit(x,y)->obj|null; move(obj,x,y,isFirst); up(obj) */
     drag(hit, move, up) {
       let cur = null;
       const pos = e => {
@@ -918,14 +918,14 @@ function mountModule(def) {
   sec.querySelector('[data-act="random"]').addEventListener('click', () => { M.stopAnim(); def.random(M); M.touched(); M.redraw(); });
   $('.master-btn', sec).addEventListener('click', () => {
     const on = Progress.toggle(def.id);
-    M.toast(on ? '已标记掌握，继续加油！' : '已取消掌握标记');
+    M.toast(on ? 'Ditandai dikuasai, terus semangat!' : 'Tanda dikuasai dibatalkan');
   });
   def.reset(M);
   st.redraw();
   return M;
 }
 
-/* ---------------- 页面构建 ---------------- */
+/* ---------------- Pembangunan Halaman ---------------- */
 function buildPage() {
   const main = $('#grades');
   for (const gid of ['g7', 'g8', 'g9']) {
@@ -938,14 +938,14 @@ function buildPage() {
     <div class="grade-head">
       <span class="gname" style="--gc:var(--${gid})"><i></i>${G.name}</span>
       <span class="gfull">${G.full} · ${G.desc}</span>
-      <span class="gprog" id="gprog-${gid}">已掌握 0 / ${mods.length}</span>
+      <span class="gprog" id="gprog-${gid}">Dikuasai 0 / ${mods.length}</span>
     </div>
     <div class="grade-mods"></div>`;
     main.appendChild(sec);
     const holder = $('.grade-mods', sec);
     for (const def of mods) holder.appendChild(defTpl(def));
   }
-  /* 懒挂载：进入视口附近才真正构建 Canvas */
+  /* Lazy mount: bangun Canvas saat mendekati viewport */
   const io = new IntersectionObserver(entries => {
     for (const en of entries) {
       if (!en.isIntersecting) continue;
@@ -959,7 +959,7 @@ function buildPage() {
   }, { rootMargin: '600px 0px' });
   $$('.mod-tpl').forEach(t => io.observe(t));
 }
-/* 占位模板（懒挂载前） */
+/* Templat placeholder sebelum lazy mount */
 function defTpl(def) {
   const d = document.createElement('div');
   d.className = 'mod mod-tpl'; d.dataset.id = def.id;
@@ -970,11 +970,11 @@ function defTpl(def) {
     <span class="mod-tags">${def.tags.map(t => `<span class="mtag">${t}</span>`).join('')}</span>
   </header>
   <p class="hook">${def.hook}</p>
-  <div style="padding:20px 22px;color:var(--ink-3);font-size:13px">正在加载交互演示…</div>`;
+  <div style="padding:20px 22px;color:var(--ink-3);font-size:13px">Memuat simulasi interaktif…</div>`;
   return d;
 }
 
-/* ---------------- 路由 ---------------- */
+/* ---------------- Rute ---------------- */
 function applyHash() {
   const h = location.hash;
   if (!h.startsWith('#m-')) return;
@@ -982,7 +982,7 @@ function applyHash() {
   const sec = $('#m-' + id);
   if (sec) { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else {
-    /* 还没挂载 -> 强制挂载 */
+    /* Belum terpasang -> pasang paksa */
     const tpl = $(`.mod-tpl[data-id="${id}"]`);
     if (tpl) {
       const def = MODULES.find(m => m.id === id);
@@ -993,7 +993,7 @@ function applyHash() {
   }
 }
 
-/* ---------------- 自检 ---------------- */
+/* ---------------- Uji Mandiri ---------------- */
 window.__selftest = function () {
   document.body.classList.add('selftest');
   const out = $('#selftest-out');
@@ -1011,7 +1011,7 @@ window.__selftest = function () {
       if (def.random) def.random(M);
       if (def.update) def.update(M);
       M.redraw();
-      /* 强制同步绘制一帧以暴露绘制期错误 */
+      /* Paksa gambar satu frame sinkron untuk mendeteksi error saat render */
       const ctx = M.canvas.getContext('2d');
       M.canvas.width = 640; M.canvas.height = 340;
       for (const fn of []) {} // noop
@@ -1020,17 +1020,17 @@ window.__selftest = function () {
       fail++; lines.push(`FAIL  ${def.id}  ${def.title}  -> ${err && err.message}`);
     }
   }
-  /* 触发全部重绘，捕获渲染异常 */
+  /* Picu redraw semua modul untuk menangkap error render */
   let renderErrs = 0;
   const origError = console.error;
   for (const def of MODULES) {
     if (!def._M) continue;
     try { def._M.redraw(); } catch (e) { renderErrs++; lines.push(`RENDER FAIL ${def.id}: ${e.message}`); }
   }
-  /* rAF 是异步的，等待两帧后汇总 */
+  /* rAF bersifat asinkron, tunggu dua frame lalu rangkum */
   requestAnimationFrame(() => requestAnimationFrame(() => {
     const [done, total] = Progress.total();
-    lines.push(`\n模块总数 ${total} | 单元自检 pass=${pass} fail=${fail} | 渲染异常=${renderErrs}`);
+    lines.push(`\nTotal modul ${total} | Uji mandiri pass=${pass} fail=${fail} | Error render=${renderErrs}`);
     lines.push(`THEME=${Theme.get()} PROGRESS=${done}/${total}`);
     lines.push(fail === 0 && renderErrs === 0 ? '=== ALL OK ===' : '=== HAS ERRORS ===');
     out.textContent = lines.join('\n');
@@ -1038,7 +1038,7 @@ window.__selftest = function () {
   }));
 };
 
-/* ---------------- 启动 ---------------- */
+/* ---------------- Inisialisasi ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
   Theme.init();
   Progress.load();
@@ -1051,7 +1051,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('hashchange', applyHash);
   if (location.hash) setTimeout(applyHash, 80);
   if (location.search.includes('selftest=1')) setTimeout(window.__selftest, 120);
-  /* 截图模式：?shot=<模块id> 强制挂载并滚动到该模块 */
+  /* Mode tangkapan layar: ?shot=<id-modul> paksa pasang dan fokus ke modul tersebut */
   const shotM = location.search.match(/shot=([\w-]+)/);
   if (shotM) setTimeout(() => {
     const def = MODULES.find(m => m.id === shotM[1]);
@@ -1059,7 +1059,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tpl = $(`.mod-tpl[data-id="${def.id}"]`);
     let M = def._M;
     if (!M) { M = mountModule(def); if (tpl) tpl.replaceWith(M.root); }
-    /* 无滚动截图：隐藏其余内容，让目标模块位于页首 */
+    /* Tangkapan layar tanpa gulir: sembunyikan elemen lain agar modul target di paling atas */
     const hero = $('.hero'); if (hero) hero.style.display = 'none';
     const ft = $('footer'); if (ft) ft.style.display = 'none';
     $$('.grade-sec').forEach(sec => { if (!sec.contains(M.root)) sec.style.display = 'none'; });
@@ -1071,10 +1071,10 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 <script>
 /* ================================================================
-   初一模块（上）：数轴 / 有理数加减 / 绝对值 / 天平与一元一次方程
+   Modul Kelas 7 (A): Garis Bilangan / Penjumlahan Bilangan / Nilai Mutlak / Neraca & PLSV
    ================================================================ */
 
-/* 共用：数轴绘制，返回坐标映射 */
+/* Bersama: menggambar garis bilangan, mengembalikan pemetaan koordinat */
 function drawNumberLine(g, W, H, o = {}) {
   const xmin = o.xmin ?? -10, xmax = o.xmax ?? 10;
   const y = o.y ?? H * 0.58;
@@ -1089,16 +1089,16 @@ function drawNumberLine(g, W, H, o = {}) {
   return { X, invX, y, xmin, xmax };
 }
 
-/* ---------------- G7·01 数轴 ---------------- */
+/* ---------------- G7·01 Garis Bilangan ---------------- */
 regModule({
   id: 'g7-1', grade: 'g7', no: '01',
-  title: '数轴 · 拖动点比较大小与相反数',
-  tags: ['有理数', '数轴', '相反数'],
-  formula: `数轴上，右边的数总比左边的数大<span class="dim">a 与 −a 互为相反数：它们到原点的距离相等，a + (−a) = 0。</span>`,
-  hook: '温度计越往上越暖，数轴越往右越大——一条直线就能装下所有有理数。',
-  vizhint: '拖动彩色点，观察大小关系与相反数',
-  explain: '规定了原点、正方向、单位长度的直线叫数轴。数轴上的点与有理数一一对应：右边的数总比左边的数大。把点 A 沿原点翻到对面，就得到它的相反数。',
-  tip: '比较有理数大小，先画数轴再标点，「右大左小」一目了然；0 的相反数是它自己。',
+  title: 'Garis Bilangan · Membandingkan Bilangan & Lawannya',
+  tags: ['Bilangan Rasional', 'Garis Bilangan', 'Lawan Bilangan'],
+  formula: `Pada garis bilangan, bilangan di sebelah kanan selalu lebih besar<span class="dim">a dan −a saling berlawanan: jaraknya ke titik nol sama, dan a + (−a) = 0.</span>`,
+  hook: 'Makin ke atas termometer makin hangat, makin ke kanan garis bilangan makin besar — satu garis lurus bisa menampung semua bilangan rasional.',
+  vizhint: 'Seret titik berwarna, amati urutan dan lawan bilangan',
+  explain: 'Garis yang memiliki titik nol, arah positif, dan satuan panjang disebut garis bilangan. Setiap titik pada garis bilangan mewakili satu bilangan rasional: bilangan di kanan selalu lebih besar. Cerminkan titik A terhadap titik nol untuk mendapatkan lawannya.',
+  tip: 'Untuk membandingkan bilangan, gambar garis bilangan lalu tandai titiknya: "kanan lebih besar, kiri lebih kecil". Lawan dari 0 adalah 0 itu sendiri.',
   relate: ['g7-2', 'g7-3', 'g7-7'],
   build(M) {
     const S = M.S = { mode: 0, a: 3.5, b: -2.5 };
@@ -1109,7 +1109,7 @@ regModule({
       const { X, y } = nl;
       if (S.mode === 0) {
         g.line(X(S.a), y - 46, X(S.b), y - 46, { color: C('ink3'), w: 1, dash: [4, 4] });
-        g.text(S.a > S.b ? 'a 在右，a > b' : S.a < S.b ? 'b 在右，b > a' : '两点重合，a = b',
+        g.text(S.a > S.b ? 'a di kanan, a > b' : S.a < S.b ? 'b di kanan, b > a' : 'Kedua titik berimpit, a = b',
           (X(S.a) + X(S.b)) / 2, y - 58, { size: 12.5, weight: 600, color: C('acc') });
         g.dot(X(S.a), y, { r: 9, color: C('blue'), halo: true, cn: 'blue' });
         g.dot(X(S.b), y, { r: 9, color: C('red'), halo: true, cn: 'red' });
@@ -1124,10 +1124,10 @@ regModule({
         g.text(`A(${fmt(a, 1)})`, X(a), y - 24, { size: 13, weight: 700, color: C('blue'), mono: true });
         g.text(`A′(${fmt(-a, 1)})`, X(-a), y - 24, { size: 13, weight: 700, color: C('green'), mono: true });
         g.badge(`${fmt(a, 1)} + (${fmt(-a, 1)}) = 0`, W / 2, y - 66, { color: C('acc'), border: C('acc') });
-        g.text('到原点距离相等', X(a / 2 * 0) + (X(a) + X(-a)) / 2, y + 40, { size: 12, color: C('ink2') });
+        g.text('Jarak ke titik nol sama', X(a / 2 * 0) + (X(a) + X(-a)) / 2, y + 40, { size: 12, color: C('ink2') });
       }
     });
-    M.seg(['比大小', '相反数'], i => { S.mode = i; M.redraw(); syncHud(); });
+    M.seg(['Bandingkan', 'Lawan Bilangan'], i => { S.mode = i; M.redraw(); syncHud(); });
     M.drag(
       (x, y) => {
         const nl = drawNumberLine(g, M.W(), M.H());
@@ -1158,17 +1158,17 @@ regModule({
   },
 });
 
-/* ---------------- G7·02 有理数加减法 ---------------- */
+/* ---------------- G7·02 Penjumlahan & Pengurangan Bilangan ---------------- */
 regModule({
   id: 'g7-2', grade: 'g7', no: '02',
-  title: '有理数加减法 · 数轴上的行走',
-  tags: ['有理数运算', '数轴'],
-  play: '走一遍',
-  formula: `a + b：从 a 出发，正数向右走、负数向左走<span class="dim">减去一个数 = 加上它的相反数：a − b = a + (−b)。</span>`,
-  hook: '把加法想成走路：正数往前迈，负数往后退，终点就是答案。',
-  vizhint: '滑块改变 a、b，点「走一遍」看行走过程',
-  explain: '在数轴上，加一个正数就是向右走，加一个负数就是向左走。两次行走的落点就是 a + b。减法可以统一成加法：a − b = a + (−b)，于是所有加减都能用「行走」理解。',
-  tip: '同号相加取同号、绝对值相加；异号相加取绝对值较大者的符号，再用大减小。',
+  title: 'Penjumlahan & Pengurangan · Berjalan di Garis Bilangan',
+  tags: ['Operasi Bilangan', 'Garis Bilangan'],
+  play: 'Jalankan',
+  formula: `a + b: mulai dari a, bilangan positif melangkah ke kanan, bilangan negatif ke kiri<span class="dim">Mengurangi suatu bilangan = menambah lawannya: a − b = a + (−b).</span>`,
+  hook: 'Bayangkan penjumlahan sebagai berjalan: positif melangkah maju, negatif mundur, titik akhirnya adalah jawabannya.',
+  vizhint: 'Ubah a dan b dengan slider, klik "Jalankan" untuk melihat prosesnya',
+  explain: 'Pada garis bilangan, menambah bilangan positif berarti berjalan ke kanan, menambah bilangan negatif berarti berjalan ke kiri. Titik akhir setelah dua langkah adalah a + b. Pengurangan dapat diubah menjadi penjumlahan: a − b = a + (−b).',
+  tip: 'Tanda sama: jumlahkan nilai mutlaknya, tanda tetap. Tanda beda: kurangkan nilai mutlak yang besar dengan yang kecil, ambil tanda bilangan yang nilai mutlaknya lebih besar.',
   relate: ['g7-1', 'g7-3'],
   build(M) {
     const S = M.S = { a: 3, b: 2, t: 2 };
@@ -1179,14 +1179,14 @@ regModule({
       const a = S.a, b = S.b, t = S.t;
       const t1 = clamp(t, 0, 1), t2 = clamp(t - 1, 0, 1);
       g.dot(X(0), y, { r: 5, color: C('ink2') });
-      g.text('起点 0', X(0), y + 36, { size: 11.5, color: C('ink2') });
+      g.text('Mulai 0', X(0), y + 36, { size: 11.5, color: C('ink2') });
       if (Math.abs(a) > 0.01) {
         g.arrow(X(0), y - 30, X(lerp(0, a, t1)), y - 30, { color: C('teal'), w: 3 });
-        if (t1 > 0.5) g.text(`先走 a = ${a}`, X(a / 2), y - 46, { size: 12.5, weight: 600, color: C('teal'), mono: true });
+        if (t1 > 0.5) g.text(`Langkah 1: a = ${a}`, X(a / 2), y - 46, { size: 12.5, weight: 600, color: C('teal'), mono: true });
       }
       if (t2 > 0 && Math.abs(b) > 0.01) {
         g.arrow(X(a), y - 62, X(lerp(a, a + b, t2)), y - 62, { color: b > 0 ? C('blue') : C('red'), w: 3 });
-        if (t2 > 0.5) g.text(`再走 b = ${b}`, X(a + b / 2), y - 78, { size: 12.5, weight: 600, color: b > 0 ? C('blue') : C('red'), mono: true });
+        if (t2 > 0.5) g.text(`Langkah 2: b = ${b}`, X(a + b / 2), y - 78, { size: 12.5, weight: 600, color: b > 0 ? C('blue') : C('red'), mono: true });
       }
       if (t >= 2) {
         g.dot(X(a + b), y, { r: 9, color: C('acc'), halo: true });
@@ -1215,16 +1215,16 @@ regModule({
   },
 });
 
-/* ---------------- G7·03 绝对值 ---------------- */
+/* ---------------- G7·03 Nilai Mutlak ---------------- */
 regModule({
   id: 'g7-3', grade: 'g7', no: '03',
-  title: '绝对值 · 到原点的距离',
-  tags: ['有理数', '绝对值', '距离'],
-  formula: `|a| = 数轴上 a 到原点的距离<span class="dim">正数的绝对值是它本身，负数的绝对值是它的相反数，|0| = 0。距离永远 ≥ 0。</span>`,
-  hook: '从家到学校，不管往东走还是往西走，路程都是正的——绝对值就是数的「路程」。',
-  vizhint: '拖动点 P，观察它到原点的距离',
-  explain: '把点 P 拖到原点左边或右边，距离（绝对值）只关心「有多远」，不关心「在哪边」。所以互为相反数的两个数绝对值相等，任何数的绝对值都不是负数。',
-  tip: '去掉绝对值符号要分情况：里面 ≥ 0 直接拿掉；里面 < 0 要变号。这是化简与解方程的基本功。',
+  title: 'Nilai Mutlak · Jarak ke Titik Nol',
+  tags: ['Bilangan Rasional', 'Nilai Mutlak', 'Jarak'],
+  formula: `|a| = jarak titik a ke titik nol pada garis bilangan<span class="dim">Nilai mutlak bilangan positif adalah bilangan itu sendiri, nilai mutlak bilangan negatif adalah lawannya, |0| = 0. Jarak selalu ≥ 0.</span>`,
+  hook: 'Dari rumah ke sekolah, entah berjalan ke timur atau ke barat, jaraknya selalu positif — nilai mutlak adalah "jarak tempuh" sebuah bilangan.',
+  vizhint: 'Seret titik P, amati jaraknya ke titik nol',
+  explain: 'Seret titik P ke kiri atau ke kanan titik nol: jarak (nilai mutlak) hanya peduli "seberapa jauh", bukan "di sisi mana". Karena itu dua bilangan yang berlawanan memiliki nilai mutlak sama, dan nilai mutlak tidak pernah negatif.',
+  tip: 'Melepas tanda mutlak harus dibagi kasus: isi ≥ 0 langsung dilepas; isi < 0 harus diganti tandanya. Ini keterampilan dasar menyederhanakan dan menyelesaikan persamaan.',
   relate: ['g7-1', 'g7-2'],
   build(M) {
     const S = M.S = { x: -4 };
@@ -1233,7 +1233,7 @@ regModule({
       const nl = drawNumberLine(g, W, H, { y: H * 0.66 });
       const { X, y } = nl;
       const x = S.x, ax = Math.abs(x);
-      /* 距离拱形 */
+      /* Lengkung jarak */
       const midX = (X(0) + X(x)) / 2, r = Math.abs(X(x) - X(0)) / 2;
       if (r > 2) {
         ctx.save();
@@ -1249,9 +1249,9 @@ regModule({
       g.dot(X(x), y, { r: 9, color: C('blue'), halo: true, cn: 'blue' });
       g.text(`P(${fmt(x, 1)})`, X(x), y + 36, { size: 13, weight: 700, color: C('blue'), mono: true });
       const cases = [
-        { cond: x > 0.001, txt: `x > 0 时，|x| = x = ${fmt(x, 1)}` },
-        { cond: Math.abs(x) <= 0.001, txt: `x = 0 时，|x| = 0` },
-        { cond: x < -0.001, txt: `x < 0 时，|x| = −x = ${fmt(-x, 1)}` },
+        { cond: x > 0.001, txt: `Jika x > 0, |x| = x = ${fmt(x, 1)}` },
+        { cond: Math.abs(x) <= 0.001, txt: `Jika x = 0, |x| = 0` },
+        { cond: x < -0.001, txt: `Jika x < 0, |x| = −x = ${fmt(-x, 1)}` },
       ];
       cases.forEach((c, i) => {
         g.text((c.cond ? '▶ ' : '   ') + c.txt, W / 2, H * 0.1 + i * 22,
@@ -1270,7 +1270,7 @@ regModule({
       }
     );
     function sync() {
-      M.hud([{ t: `x = ${fmt(S.x, 1)}` }, { t: `|x| = ${fmt(Math.abs(S.x), 1)}`, c: 'acc' }, { t: '|x| ≥ 0 恒成立', c: 'good' }]);
+      M.hud([{ t: `x = ${fmt(S.x, 1)}` }, { t: `|x| = ${fmt(Math.abs(S.x), 1)}`, c: 'acc' }, { t: '|x| ≥ 0 selalu berlaku', c: 'good' }]);
     }
     M.sync = sync; sync();
   },
@@ -1278,17 +1278,17 @@ regModule({
   random(M) { M.S.x = randInt(-19, 19) / 2; M.sync(); },
 });
 
-/* ---------------- G7·04 天平与一元一次方程 ---------------- */
+/* ---------------- G7·04 Neraca & Persamaan Linear Satu Variabel ---------------- */
 regModule({
   id: 'g7-4', grade: 'g7', no: '04',
-  title: '天平与一元一次方程',
-  tags: ['方程', '等式性质'],
-  play: '演示解法',
-  formula: `若 a = b，则 a ± c = b ± c；ac = bc (c ≠ 0)<span class="dim">等式两边同时做同样的运算，等式仍然成立——这就是解方程的依据。</span>`,
-  hook: '天平两边同时加砝码、同时拿走砝码，平衡永远不变——方程就是这样「拆」开的。',
-  vizhint: '拖动滑块 x 让天平平衡；或点「演示解法」',
-  explain: '左盘放着 x 的盒子与 1kg 砝码，右盘是若干 1kg 砝码。调节 x 使两边相等，天平就水平了——这个 x 就是方程的解。解题两步：两边同减 b，再同除以 a。',
-  tip: '解方程口诀：先去常数项（移项要变号），再除系数。每一步都问一句「两边做了同样的事吗？」',
+  title: 'Neraca & Persamaan Linear Satu Variabel',
+  tags: ['Persamaan', 'Sifat Kesamaan'],
+  play: 'Demo Penyelesaian',
+  formula: `Jika a = b, maka a ± c = b ± c; ac = bc (c ≠ 0)<span class="dim">Melakukan operasi yang sama pada kedua ruas tetap menjaga kesamaan — inilah dasar menyelesaikan persamaan.</span>`,
+  hook: 'Tambah atau ambil beban yang sama di kedua sisi neraca, keseimbangannya tetap terjaga — begitulah persamaan "dibongkar".',
+  vizhint: 'Geser slider x agar neraca seimbang, atau klik "Demo Penyelesaian"',
+  explain: 'Piring kiri berisi kotak x dan beban 1 kg, piring kanan berisi beberapa beban 1 kg. Atur x hingga kedua sisi sama berat dan neraca datar — nilai x itulah penyelesaiannya. Dua langkah: kurangi kedua ruas dengan b, lalu bagi kedua ruas dengan a.',
+  tip: 'Kunci menyelesaikan persamaan: pindahkan konstanta dulu (pindah ruas, ganti tanda), lalu bagi dengan koefisien. Tiap langkah tanyakan: "Apakah kedua ruas diperlakukan sama?"',
   relate: ['g7-8', 'g8-2'],
   build(M) {
     const S = M.S = { a: 2, b: 3, c: 9, x: 1 };
@@ -1300,21 +1300,21 @@ regModule({
       const cx = W / 2, cy = H * 0.40, half = Math.min(W * 0.30, 230);
       const dx = Math.cos(tilt), dy = Math.sin(tilt);
       const eL = [cx - half * dx, cy - half * dy], eR = [cx + half * dx, cy + half * dy];
-      /* 支架 */
+      /* Penyangga */
       g.poly([[cx - 46, H * 0.86], [cx + 46, H * 0.86], [cx + 10, H * 0.80], [cx - 10, H * 0.80]], { fill: C('line2'), stroke: false });
       g.line(cx, cy, cx, H * 0.82, { color: C('ink3'), w: 5 });
       g.circle(cx, cy, 7, { fill: C('ink3'), stroke: false });
-      /* 横梁 */
+      /* Lengan neraca */
       g.line(eL[0], eL[1], eR[0], eR[1], { color: C('ink'), w: 6 });
-      /* 吊盘 */
+      /* Piring neraca */
       const hang = 46, panW = Math.min(150, half * 0.62);
-      for (const [ex, ey, list, label] of [[eL[0], eL[1], 'L', '左盘'], [eR[0], eR[1], 'R', '右盘']]) {
+      for (const [ex, ey, list, label] of [[eL[0], eL[1], 'L', 'Kiri'], [eR[0], eR[1], 'R', 'Kanan']]) {
         g.line(ex, ey, ex, ey + hang, { color: C('ink3'), w: 1.5 });
         g.poly([[ex - panW / 2, ey + hang], [ex + panW / 2, ey + hang], [ex + panW / 2 - 10, ey + hang + 12], [ex - panW / 2 + 10, ey + hang + 12]],
           { fill: C('card2'), color: C('ink3'), w: 1.5 });
         const topY = ey + hang;
         if (list === 'L') {
-          /* x 盒子 */
+          /* Kotak x */
           const bs = 24, perRow = Math.min(S.a, 3);
           items(S.a).forEach(i => {
             const row = Math.floor(i / perRow), col = i % perRow;
@@ -1323,7 +1323,7 @@ regModule({
               { fill: rgba('blue', .18), color: C('blue'), w: 1.5 });
             g.text('x', bx + bs / 2, by + bs / 2, { italic: true, math: true, size: 13, color: C('blue'), weight: 700 });
           });
-          /* 1kg 砝码 */
+          /* Beban 1 kg */
           items(S.b).forEach(i => {
             const bx = ex + panW / 2 - 20 - (i % 2) * 16, by = topY - 14 - Math.floor(i / 2) * 13;
             g.circle(bx, by, 6.5, { fill: rgba('amber', .4), color: C('amber'), w: 1.3 });
@@ -1337,22 +1337,22 @@ regModule({
           });
         }
       }
-      /* 状态 */
+      /* Status */
       const ok = Math.abs(L - R) < 0.001;
       if (ok) {
-        g.badge('✓ 平衡了！方程成立', cx, H * 0.12, { color: C('green'), border: C('green'), size: 13 });
+        g.badge('✓ Seimbang! Persamaan terpenuhi', cx, H * 0.12, { color: C('green'), border: C('green'), size: 13 });
       } else {
-        g.badge(L > R ? '左盘更重 ↙' : '右盘更重 ↘', cx, H * 0.12, { color: C('ink3'), size: 12.5 });
+        g.badge(L > R ? 'Kiri lebih berat ↙' : 'Kanan lebih berat ↘', cx, H * 0.12, { color: C('ink3'), size: 12.5 });
       }
       g.text(`${S.a}x + ${S.b} = ${S.c}`, cx, H * 0.94, { size: 15, weight: 700, math: true, italic: true, color: C('ink') });
     });
-    const sx = M.slider({ label: 'x 的值', min: 0, max: 10, step: 1, value: 1, fmt: v => v });
+    const sx = M.slider({ label: 'Nilai x', min: 0, max: 10, step: 1, value: 1, fmt: v => v });
     sx.input.addEventListener('input', () => { S.x = sx.val; sync(); });
     M.ctls = { sx };
     M.act('play', () => {
       const x0 = (S.c - S.b) / S.a;
-      M.toast(`第 1 步：两边同减 ${S.b}，得 ${S.a}x = ${S.c - S.b}`, 1800);
-      setTimeout(() => M.toast(`第 2 步：两边同除以 ${S.a}，得 x = ${fmt(x0)}`, 2000), 1900);
+      M.toast(`Langkah 1: kurangi kedua ruas dengan ${S.b}, diperoleh ${S.a}x = ${S.c - S.b}`, 1800);
+      setTimeout(() => M.toast(`Langkah 2: bagi kedua ruas dengan ${S.a}, diperoleh x = ${fmt(x0)}`, 2000), 1900);
       const from = S.x;
       sx.set(from);
       setTimeout(() => M.anim(900, e => { S.x = Math.round(lerp(from, x0, e)); sx.set(S.x); sync(); }), 400);
@@ -1361,11 +1361,11 @@ regModule({
       const L = S.a * S.x + S.b;
       const ok = L === S.c;
       M.hud([
-        { t: `左边 = ${S.a}×${S.x}+${S.b} = ${fmt(L, 1)}` },
-        { t: `右边 = ${S.c}` },
-        { t: ok ? '两边相等 ✓' : '还没平衡', c: ok ? 'good' : 'bad' },
+        { t: `Ruas kiri = ${S.a}×${S.x}+${S.b} = ${fmt(L, 1)}` },
+        { t: `Ruas kanan = ${S.c}` },
+        { t: ok ? 'Kedua ruas sama ✓' : 'Belum seimbang', c: ok ? 'good' : 'bad' },
       ]);
-      if (ok) M.toast(`找到了！x = ${S.x} 时天平平衡`);
+      if (ok) M.toast(`Ketemu! Neraca seimbang saat x = ${S.x}`);
     }
     M.sync = sync;
   },
@@ -1381,19 +1381,19 @@ regModule({
   },
 });
 /* ================================================================
-   初一模块（下）：角与余补角 / 平行线三线八角 / 坐标系对称 / 方程组
+   Modul Kelas 7 (B): Sudut Berpenyiku & Berpelurus / Garis Sejajar / Koordinat / SPLDV
    ================================================================ */
 
-/* ---------------- G7·05 角 · 余角与补角 ---------------- */
+/* ---------------- G7·05 Sudut · Berpenyiku & Berpelurus ---------------- */
 regModule({
   id: 'g7-5', grade: 'g7', no: '05',
-  title: '角 · 余角与补角',
-  tags: ['几何', '角', '余角补角'],
-  formula: `∠α + ∠β = 90° ⇔ 互余；∠α + ∠β = 180° ⇔ 互补<span class="dim">同角（等角）的余角相等；同角（等角）的补角相等。</span>`,
-  hook: '墙角是 90°，平铺的直线是 180°——凑齐它们的那块「拼图」，就是余角和补角。',
-  vizhint: '拖动射线端点改变角的大小',
-  explain: '两个角相加等于 90°，它们互余；等于 180°，它们互补。拖动射线时观察：角变大，它的余角、补角就同步变小——「和」不变，两个角此消彼长。',
-  tip: '一个角的余角是 90°−α，补角是 180°−α；补角总比余角大 90°。锐角才有余角。',
+  title: 'Sudut · Berpenyiku & Berpelurus',
+  tags: ['Geometri', 'Sudut', 'Penyiku & Pelurus'],
+  formula: `∠α + ∠β = 90° ⇔ Saling Berpenyiku; ∠α + ∠β = 180° ⇔ Saling Berpelurus<span class="dim">Penyiku dari sudut yang sama besarnya sama; pelurus dari sudut yang sama besarnya juga sama.</span>`,
+  hook: 'Pojok dinding besarnya 90°, garis lurus besarnya 180° — potongan yang melengkapinya disebut penyiku dan pelurus.',
+  vizhint: 'Seret ujung sinar garis untuk mengubah besar sudut',
+  explain: 'Dua sudut yang jumlahnya 90° saling berpenyiku (komplemen); jika jumlahnya 180°, keduanya saling berpelurus (suplemen). Saat sinar garis digeser, sudut makin besar maka penyiku dan pelurusnya mengecil karena jumlahnya tetap.',
+  tip: 'Penyiku sudut α adalah 90°−α, pelurusnya adalah 180°−α; pelurus selalu 90° lebih besar daripada penyiku. Hanya sudut lancip yang memiliki penyiku.',
   relate: ['g7-6', 'g8-3'],
   build(M) {
     const S = M.S = { deg: 48 };
@@ -1405,29 +1405,29 @@ regModule({
     M.onRender((ctx, W, H) => {
       const { cx, cy, R } = ctr();
       const th = S.deg * RAD;
-      /* 两边 */
+      /* Kedua kaki sudut */
       g.arrow(cx, cy, cx + R, cy, { color: C('ink2'), w: 2 });
       g.arrow(cx, cy, cx + R * Math.cos(th), cy - R * Math.sin(th), { color: C('blue'), w: 2.5 });
-      /* 角弧 */
+      /* Busur sudut */
       g.arc(cx, cy, 44, 0, -th, { color: C('acc'), w: 3, ccw: true });
       g.text(`${fmt(S.deg, 0)}°`, cx + 66 * Math.cos(th / 2), cy - 66 * Math.sin(th / 2), { size: 14, weight: 700, color: C('acc'), mono: true });
-      /* 直角参考 */
+      /* Referensi sudut siku-siku */
       g.line(cx, cy, cx, cy - R, { color: C('ink3'), w: 1, dash: [4, 5] });
       g.text('90°', cx + 6, cy - R + 12, { size: 10.5, color: C('ink3'), align: 'left' });
-      /* 反向延长线（补角参考） */
+      /* Perpanjangan garis (referensi sudut lurus) */
       g.line(cx, cy, cx - R, cy, { color: C('ink3'), w: 1, dash: [4, 5] });
       g.text('180°', cx - R + 4, cy + 14, { size: 10.5, color: C('ink3'), align: 'left' });
-      /* 余角 / 补角弧 */
+      /* Busur penyiku / pelurus */
       if (S.deg < 90) {
         g.arc(cx, cy, 30, -th, -Math.PI / 2, { color: C('green'), w: 2.5, ccw: true });
-        g.text(`余角 ${fmt(90 - S.deg, 0)}°`, cx + 20, cy - R * 0.55, { size: 12, color: C('green'), weight: 600, mono: true, align: 'left' });
+        g.text(`Penyiku ${fmt(90 - S.deg, 0)}°`, cx + 20, cy - R * 0.55, { size: 12, color: C('green'), weight: 600, mono: true, align: 'left' });
       }
       g.arc(cx, cy, 22, -th, Math.PI, { color: C('red'), w: 2.5 });
-      g.text(`补角 ${fmt(180 - S.deg, 0)}°`, cx - R * 0.42, cy - 40, { size: 12, color: C('red'), weight: 600, mono: true });
-      /* 拖动手柄 */
+      g.text(`Pelurus ${fmt(180 - S.deg, 0)}°`, cx - R * 0.42, cy - 40, { size: 12, color: C('red'), weight: 600, mono: true });
+      /* Titik seret */
       g.dot(cx + R * Math.cos(th), cy - R * Math.sin(th), { r: 9, color: C('blue'), halo: true, cn: 'blue' });
-      /* 分类 */
-      const kind = S.deg < 90 ? '锐角' : S.deg === 90 ? '直角' : S.deg < 180 ? '钝角' : '平角';
+      /* Jenis sudut */
+      const kind = S.deg < 90 ? 'Sudut Lancip' : S.deg === 90 ? 'Sudut Siku-siku' : S.deg < 180 ? 'Sudut Tumpul' : 'Sudut Lurus';
       g.badge(kind, W * 0.82, H * 0.16, { color: C('acc'), border: C('acc'), size: 14 });
     });
     M.drag(
@@ -1446,12 +1446,12 @@ regModule({
     );
     function sync() {
       const d = S.deg;
-      const items = [{ t: `∠α = ${d}°` }, { t: `补角 = ${fmt(180 - d, 0)}°`, c: 'bad' }];
-      if (d < 90) items.splice(1, 0, { t: `余角 = ${fmt(90 - d, 0)}°`, c: 'good' });
+      const items = [{ t: `∠α = ${d}°` }, { t: `Pelurus = ${fmt(180 - d, 0)}°`, c: 'bad' }];
+      if (d < 90) items.splice(1, 0, { t: `Penyiku = ${fmt(90 - d, 0)}°`, c: 'good' });
       M.hud(items);
       M.readout(d < 90
-        ? `∠α + 余角 = ${d}° + ${fmt(90 - d, 0)}° = <b>90°</b><br>∠α + 补角 = ${d}° + ${fmt(180 - d, 0)}° = <b>180°</b>`
-        : `∠α ≥ 90°，没有余角<br>∠α + 补角 = ${d}° + ${fmt(180 - d, 0)}° = <b>180°</b>`);
+        ? `∠α + Penyiku = ${d}° + ${fmt(90 - d, 0)}° = <b>90°</b><br>∠α + Pelurus = ${d}° + ${fmt(180 - d, 0)}° = <b>180°</b>`
+        : `∠α ≥ 90°, tidak memiliki penyiku<br>∠α + Pelurus = ${d}° + ${fmt(180 - d, 0)}° = <b>180°</b>`);
     }
     M.sync = sync; sync();
   },
@@ -1459,21 +1459,21 @@ regModule({
   random(M) { M.S.deg = randInt(10, 172); M.sync(); },
 });
 
-/* ---------------- G7·06 平行线 · 三线八角 ---------------- */
+/* ---------------- G7·06 Garis Sejajar · Sudut Transversal ---------------- */
 regModule({
   id: 'g7-6', grade: 'g7', no: '06',
-  title: '平行线 · 三线八角',
-  tags: ['平行线', '同位角', '内错角'],
-  formula: `两直线平行 ⇒ 同位角相等、内错角相等、同旁内角互补<span class="dim">反过来也成立：三种角关系任意一种成立，就能判定两直线平行。</span>`,
-  hook: '铁轨被枕木斜着穿过，冒出一堆角——它们之间藏着整齐的关系。',
-  vizhint: '滑块改变截线角度，切换角对类型',
-  explain: '一条截线穿过两条平行线，形成 8 个角。位置相同的叫同位角，交错在内部的叫内错角，同在内部一侧的叫同旁内角。平行时：同位角相等、内错角相等、同旁内角互补。',
-  tip: '记位置口诀：同位角「F」形，内错角「Z」形，同旁内角「U」形——在图上描字母最快。',
+  title: 'Garis Sejajar · Hubungan Delapan Sudut',
+  tags: ['Garis Sejajar', 'Sudut Sehadap', 'Dalam Berseberangan'],
+  formula: `Dua garis sejajar ⇒ Sudut sehadap sama besar, sudut dalam berseberangan sama besar, sudut dalam sepihak berjumlah 180°<span class="dim">Sebaliknya juga berlaku: jika salah satu hubungan sudut tersebut terpenuhi, kedua garis pasti sejajar.</span>`,
+  hook: 'Dua rel kereta dipotong garis melintang membentuk delapan sudut — semuanya punya hubungan yang rapi.',
+  vizhint: 'Geser slider untuk mengubah sudut garis potong, lalu pilih jenis pasangan sudut',
+  explain: 'Sebuah garis transversal memotong dua garis sejajar dan membentuk 8 sudut. Sudut yang posisinya sama disebut sudut sehadap, yang berseberangan di bagian dalam disebut sudut dalam berseberangan, dan yang berada di sisi yang sama di bagian dalam disebut sudut dalam sepihak.',
+  tip: 'Trik cepat menghafal posisi: sudut sehadap berbentuk huruf "F", sudut dalam berseberangan berbentuk "Z", dan sudut dalam sepihak berbentuk "U".',
   relate: ['g7-5', 'g8-6'],
   build(M) {
     const S = M.S = { th: 62, sel: 0 };
     const g = M.g;
-    /* 数学角 -> 扇形弧 */
+    /* Sudut matematika -> busur juring */
     function wedge(px, py, m0, m1, r, color, label, fill) {
       g.arc(px, py, r, -m0 * RAD, -m1 * RAD, { color, w: 2.5, ccw: true });
       if (fill) g.sector(px, py, r, -m0 * RAD, -m1 * RAD, { fill: color, fillAlpha: .18, ccw: true, stroke: false });
@@ -1487,17 +1487,17 @@ regModule({
       const y1 = H * 0.30, y2 = H * 0.70, my = (y1 + y2) / 2;
       const cx = W / 2, th = S.th;
       const d = [Math.cos(th * RAD), -Math.sin(th * RAD)];
-      /* 平行线 */
+      /* Garis sejajar */
       g.line(20, y1, W - 20, y1, { color: C('ink2'), w: 2 });
       g.line(20, y2, W - 20, y2, { color: C('ink2'), w: 2 });
       g.text('l₁', W - 26, y1 - 12, { size: 12.5, italic: true, math: true, color: C('ink2') });
       g.text('l₂', W - 26, y2 - 12, { size: 12.5, italic: true, math: true, color: C('ink2') });
-      /* 截线 */
+      /* Garis potong (transversal) */
       const t1 = (y1 - my) / d[1], t2 = (y2 - my) / d[1];
       const P1 = [cx + t1 * d[0], y1], P2 = [cx + t2 * d[0], y2];
       const ext = 1.35;
       g.line(cx + t1 * d[0] * ext, my + t1 * d[1] * ext, cx + t2 * d[0] * ext, my + t2 * d[1] * ext, { color: C('ink3'), w: 1.8 });
-      /* 八个角：每个交点 4 个扇区 e1:0→th e2:th→180 e3:180→180+th e4:180+th→360 */
+      /* Delapan sudut: tiap titik potong 4 sektor e1:0->th e2:th->180 e3:180->180+th e4:180+th->360 */
       const sectors = [[0, th], [th, 180], [180, 180 + th], [180 + th, 360]];
       const vals = [th, 180 - th, th, 180 - th];
       const pairs = [
@@ -1518,20 +1518,20 @@ regModule({
       });
       g.dot(P1[0], P1[1], { r: 3.5, color: C('ink3') });
       g.dot(P2[0], P2[1], { r: 3.5, color: C('ink3') });
-      g.text(`截线倾角 ${fmt(th, 0)}°`, 66, H * 0.9, { size: 12, color: C('ink3'), mono: true });
+      g.text(`Sudut potong ${fmt(th, 0)}°`, 76, H * 0.9, { size: 12, color: C('ink3'), mono: true });
     });
-    M.seg(['同位角', '内错角', '同旁内角'], i => { S.sel = i; M.redraw(); sync(); });
-    M.slider({ label: '截线角度', min: 30, max: 150, step: 1, value: 62, fmt: v => v + '°' })
+    M.seg(['Sehadap', 'Dalam Berseberangan', 'Dalam Sepihak'], i => { S.sel = i; M.redraw(); sync(); });
+    M.slider({ label: 'Sudut potong', min: 30, max: 150, step: 1, value: 62, fmt: v => v + '°' })
       .input.addEventListener('input', e => { S.th = +e.target.value; sync(); });
     function sync() {
       const th = S.th;
-      const msg = ['同位角：∠1=∠5，∠2=∠6，∠3=∠7，∠4=∠8',
-        '内错角：∠3=∠5，∠4=∠6',
-        '同旁内角：∠3+∠6=180°，∠4+∠5=180°'][S.sel];
-      M.hud([{ t: msg, c: 'acc' }, { t: `θ = ${fmt(th, 0)}°，180°−θ = ${fmt(180 - th, 0)}°` }]);
+      const msg = ['Sehadap: ∠1=∠5, ∠2=∠6, ∠3=∠7, ∠4=∠8',
+        'Dalam berseberangan: ∠3=∠5, ∠4=∠6',
+        'Dalam sepihak: ∠3+∠6=180°, ∠4+∠5=180°'][S.sel];
+      M.hud([{ t: msg, c: 'acc' }, { t: `θ = ${fmt(th, 0)}°, 180°−θ = ${fmt(180 - th, 0)}°` }]);
       M.readout(S.sel === 2
-        ? `同旁内角<b>互补</b>：${fmt(th, 0)}° + ${fmt(180 - th, 0)}° = <b>180°</b>`
-        : `平行 ⇒ 这些角<b>相等</b>：都是 ${fmt(th, 0)}° 或都是 ${fmt(180 - th, 0)}°`);
+        ? `Sudut dalam sepihak <b>berpelurus</b>: ${fmt(th, 0)}° + ${fmt(180 - th, 0)}° = <b>180°</b>`
+        : `Sejajar ⇒ sudut-sudut ini <b>sama besar</b>: semuanya ${fmt(th, 0)}° atau ${fmt(180 - th, 0)}°`);
     }
     M.sync = sync; sync();
   },
@@ -1539,16 +1539,16 @@ regModule({
   random(M) { M.S.th = randInt(32, 148); M.sync(); },
 });
 
-/* ---------------- G7·07 坐标系 · 对称点 ---------------- */
+/* ---------------- G7·07 Bidang Koordinat · Pencerminan ---------------- */
 regModule({
   id: 'g7-7', grade: 'g7', no: '07',
-  title: '平面直角坐标系 · 三面镜子',
-  tags: ['坐标系', '轴对称', '中心对称'],
-  formula: `P(a,b) —x轴→ (a,−b)；—y轴→ (−a,b)；—原点→ (−a,−b)<span class="dim">口诀：关于谁对称，谁的坐标不变，另一个变号。</span>`,
-  hook: '把坐标系当作两面镜子加一个旋转门：照一照，点的坐标就翻了个面。',
-  vizhint: '拖动点 P，三个对称点实时跟随',
-  explain: '关于 x 轴对称，横坐标不变、纵坐标变号；关于 y 轴对称则相反；关于原点对称，两个坐标都变号。拖动点 P，三面「镜子」里的像会同步移动。',
-  tip: '检验方法：对称点连线一定被对称轴（或原点）垂直平分。画不准时量一量中点。',
+  title: 'Koordinat Kartesius · Tiga Cermin Simetri',
+  tags: ['Koordinat', 'Refleksi', 'Simetri Pusat'],
+  formula: `P(a,b) —Sumbu x→ (a,−b); —Sumbu y→ (−a,b); —Titik asal→ (−a,−b)<span class="dim">Tips: dicerminkan terhadap sumbu mana, koordinat sumbu itu tetap, yang lain berubah tanda.</span>`,
+  hook: 'Bayangkan bidang koordinat sebagai dua cermin dan satu pintu putar: sekali berkaca, koordinat titik langsung terbalik.',
+  vizhint: 'Seret titik P, ketiga titik bayangannya ikut bergerak langsung',
+  explain: 'Refleksi terhadap sumbu x membuat absis (x) tetap dan ordinat (y) berubah tanda; terhadap sumbu y berlaku sebaliknya; terhadap titik asal O(0,0), kedua koordinat berubah tanda.',
+  tip: 'Cara mengecek: ruas garis yang menghubungkan titik asal dan bayangannya selalu dibagi dua tegak lurus oleh sumbu cermin (atau titik asal).',
   relate: ['g7-1', 'g8-7', 'g9-2'],
   build(M) {
     const S = M.S = { px: 3, py: 2 };
@@ -1558,9 +1558,9 @@ regModule({
       const A = g.axes(axesOpt());
       const { X, Y } = A;
       const p = S, imgs = [
-        { x: p.px, y: -p.py, c: C('red'), lab: `关于x轴 (${p.px}, ${-p.py})` },
-        { x: -p.px, y: p.py, c: C('green'), lab: `关于y轴 (${-p.px}, ${p.py})` },
-        { x: -p.px, y: -p.py, c: C('amber'), lab: `关于原点 (${-p.px}, ${-p.py})` },
+        { x: p.px, y: -p.py, c: C('red'), lab: `Sumbu x (${p.px}, ${-p.py})` },
+        { x: -p.px, y: p.py, c: C('green'), lab: `Sumbu y (${-p.px}, ${p.py})` },
+        { x: -p.px, y: -p.py, c: C('amber'), lab: `Titik O (${-p.px}, ${-p.py})` },
       ];
       imgs.forEach(im => {
         g.line(X(p.px), Y(p.py), X(im.x), Y(im.y), { color: im.c, w: 1.3, dash: [5, 5] });
@@ -1577,7 +1577,7 @@ regModule({
       },
       (t, x, y) => {
         const A = g.axes(axesOpt());
-        /* 屏幕反算 */
+        /* Konversi balik koordinat layar */
         const o = axesOpt();
         const pad = 34;
         const sx = (o.W - pad * 2) / (o.xmax - o.xmin);
@@ -1589,7 +1589,7 @@ regModule({
     );
     function sync() {
       const { px, py } = S;
-      M.hud([{ t: `P(${px}, ${py})`, c: 'acc' }, { t: `x轴对称 (${px}, ${-py})` }, { t: `y轴对称 (${-px}, ${py})` }, { t: `原点对称 (${-px}, ${-py})` }]);
+      M.hud([{ t: `P(${px}, ${py})`, c: 'acc' }, { t: `Refleksi x (${px}, ${-py})` }, { t: `Refleksi y (${-px}, ${py})` }, { t: `Simetri O (${-px}, ${-py})` }]);
     }
     M.sync = sync; sync();
   },
@@ -1600,16 +1600,16 @@ regModule({
   },
 });
 
-/* ---------------- G7·08 方程组 · 交点即解 ---------------- */
+/* ---------------- G7·08 SPLDV · Titik Potong adalah Penyelesaian ---------------- */
 regModule({
   id: 'g7-8', grade: 'g7', no: '08',
-  title: '二元一次方程组 · 交点即解',
-  tags: ['方程组', '一次函数', '数形结合'],
-  formula: `方程组的解 = 两条直线 y = k₁x + b₁ 与 y = k₂x + b₂ 的交点坐标<span class="dim">相交 → 唯一解；平行 → 无解；重合 → 无穷多解。</span>`,
-  hook: '两个方程各画一条直线，它们的交点就是「同时满足两个条件」的答案。',
-  vizhint: '滑块调节两条直线的斜率与截距',
-  explain: '每个二元一次方程对应一条直线。方程组求解，就是在找「同时落在两条线上」的点：两线相交有唯一解，平行无解，重合则有无穷多解。图像让三种情况一目了然。',
-  tip: '先看 k：k₁ = k₂ 时一定没有唯一解；再看 b 判断平行还是重合。数形结合能先猜后算。',
+  title: 'Sistem Persamaan Linear · Titik Potong = Solusi',
+  tags: ['SPLDV', 'Fungsi Linear', 'Grafik'],
+  formula: `Penyelesaian SPLDV = koordinat titik potong garis y = k₁x + b₁ dan y = k₂x + b₂<span class="dim">Berpotongan → 1 solusi; Sejajar → tidak ada solusi; Berimpit → tak hingga solusi.</span>`,
+  hook: 'Tiap persamaan menggambar satu garis lurus; titik potong keduanya adalah jawaban yang memenuhi kedua syarat sekaligus.',
+  vizhint: 'Ubah gradien dan titik potong kedua garis dengan slider',
+  explain: 'Setiap persamaan linear dua variabel mewakili sebuah garis lurus. Menyelesaikan SPLDV berarti mencari titik yang dilalui kedua garis sekaligus: berpotongan (satu solusi), sejajar (tanpa solusi), atau berimpit (tak hingga solusi).',
+  tip: 'Periksa k dulu: jika k₁ = k₂, pasti tidak punya solusi tunggal; lalu cek b untuk membedakan sejajar atau berimpit.',
   relate: ['g7-4', 'g8-2'],
   build(M) {
     const S = M.S = { k1: 1, b1: 1, k2: -1, b2: 3 };
@@ -1649,14 +1649,14 @@ regModule({
     function sync() {
       const [st, sol] = solve();
       if (st === 'one') {
-        M.hud([{ t: `唯一解 x=${fmt(sol[0], 2)}, y=${fmt(sol[1], 2)}`, c: 'good' }]);
-        M.readout(`两直线<b>相交</b>，方程组有<b class="ok">唯一解</b>：(${fmt(sol[0], 2)}, ${fmt(sol[1], 2)})`);
+        M.hud([{ t: `Solusi tunggal x=${fmt(sol[0], 2)}, y=${fmt(sol[1], 2)}`, c: 'good' }]);
+        M.readout(`Kedua garis <b>berpotongan</b>, SPLDV memiliki <b class="ok">satu solusi</b>: (${fmt(sol[0], 2)}, ${fmt(sol[1], 2)})`);
       } else if (st === 'none') {
-        M.hud([{ t: '两直线平行 · 无解', c: 'bad' }]);
-        M.readout(`k₁ = k₂ 且 b₁ ≠ b₂，两直线<b>平行</b>，没有交点 → <b class="bad">无解</b>`);
+        M.hud([{ t: 'Garis sejajar · Tidak ada solusi', c: 'bad' }]);
+        M.readout(`k₁ = k₂ dan b₁ ≠ b₂, kedua garis <b>sejajar</b> tanpa titik potong → <b class="bad">tidak ada solusi</b>`);
       } else {
-        M.hud([{ t: '两直线重合 · 无穷多解', c: 'acc' }]);
-        M.readout(`两直线<b>重合</b>，每个点都是交点 → <b>无穷多解</b>`);
+        M.hud([{ t: 'Garis berimpit · Tak hingga solusi', c: 'acc' }]);
+        M.readout(`Kedua garis <b>berimpit</b>, setiap titik adalah titik potong → <b>tak hingga solusi</b>`);
       }
     }
     M.sync = sync; sync();
@@ -1676,19 +1676,19 @@ regModule({
   },
 });
 /* ================================================================
-   初二模块（上）：勾股定理 / 一次函数 / 三角形内角和 / 乘法公式面积实验室
+   Modul Kelas 8 (A): Pythagoras / Fungsi Linear / Sudut Segitiga / Lab Luas Perkalian
    ================================================================ */
 
-/* ---------------- G8·01 勾股定理 ---------------- */
+/* ---------------- G8·01 Teorema Pythagoras ---------------- */
 regModule({
   id: 'g8-1', grade: 'g8', no: '01',
-  title: '勾股定理 · 三块正方形',
-  tags: ['直角三角形', '勾股定理'],
-  formula: `a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup><span class="dim">直角三角形两直角边的平方和等于斜边的平方（c 为斜边）。</span>`,
-  hook: '两千五百年前，毕达哥拉斯盯着地砖看出了这个定理——三块正方形拼出的永恒等式。',
-  vizhint: '拖动顶点或滑块改变直角边，观察三块正方形面积',
-  explain: '以直角三角形三条边为边长各画一块正方形：两条直角边上的正方形面积之和，恰好等于斜边上正方形的面积。拖动顶点改变形状，等式永远成立。',
-  tip: '记住常见勾股数组：3-4-5、5-12-13、8-15-17 及其倍数，解题时能一眼认出。',
+  title: 'Teorema Pythagoras · Tiga Persegi',
+  tags: ['Segitiga Siku-siku', 'Teorema Pythagoras'],
+  formula: `a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup><span class="dim">Jumlah kuadrat kedua sisi siku-siku sama dengan kuadrat sisi miring (hipotenusa c).</span>`,
+  hook: 'Sekitar 2.500 tahun lalu, Pythagoras mengamati ubin lantai dan menemukan teorema ini — persamaan abadi dari tiga persegi.',
+  vizhint: 'Seret titik sudut atau gunakan slider untuk mengubah sisi siku-siku, amati luas ketiga persegi',
+  explain: 'Gambar persegi pada setiap sisi segitiga siku-siku: jumlah luas dua persegi pada sisi siku-siku sama persis dengan luas persegi pada sisi miring. Seret titik sudut untuk mengubah bentuk, persamaannya selalu berlaku.',
+  tip: 'Hafalkan tripel Pythagoras yang umum: 3-4-5, 5-12-13, 8-15-17 dan kelipatannya agar cepat mengenalinya saat mengerjakan soal.',
   relate: ['g8-3', 'g9-4', 'g9-6'],
   build(M) {
     const S = M.S = { a: 3, b: 4 };
@@ -1708,30 +1708,30 @@ regModule({
     M.onRender((ctx, W, H) => {
       const { u, V, A, B } = geo();
       const a = S.a, b = S.b, c = Math.hypot(a, b);
-      /* 直角边上的正方形 */
+      /* Persegi pada sisi siku-siku */
       g.poly([V, A, [A[0], A[1] + a * u], [V[0], V[1] + a * u]], { fill: rgba('blue', .16), color: C('blue'), w: 1.6 });
       g.text(`a² = ${fmt(a * a, 1)}`, (V[0] + A[0]) / 2, V[1] + a * u / 2, { size: 13, weight: 700, color: C('blue'), mono: true });
       g.poly([V, B, [B[0] - b * u, B[1]], [V[0] - b * u, V[1]]], { fill: rgba('green', .16), color: C('green'), w: 1.6 });
       g.text(`b² = ${fmt(b * b, 1)}`, V[0] - b * u / 2, (V[1] + B[1]) / 2, { size: 13, weight: 700, color: C('green'), mono: true });
-      /* 斜边上的正方形：AB 向外 */
+      /* Persegi pada sisi miring: AB ke arah luar */
       const AB = [B[0] - A[0], B[1] - A[1]];
-      const n = [-AB[1], AB[0]]; /* 旋转90°，指向外侧 */
+      const n = [-AB[1], AB[0]]; /* Rotasi 90°, mengarah ke luar */
       const sq = [A, B, [B[0] + n[0], B[1] + n[1]], [A[0] + n[0], A[1] + n[1]]];
       g.poly(sq, { fill: rgba('red', .14), color: C('red'), w: 1.6 });
       g.text(`c² = ${fmt(c * c, 1)}`, (sq[0][0] + sq[2][0]) / 2, (sq[0][1] + sq[2][1]) / 2, { size: 13, weight: 700, color: C('red'), mono: true });
-      /* 三角形 */
+      /* Segitiga */
       g.poly([A, B, V], { fill: rgba('acc', .10), color: C('ink'), w: 2 });
       g.rightAngle(V[0], V[1], A[0] - V[0], A[1] - V[1], B[0] - V[0], B[1] - V[1], 11);
       g.text(`a=${fmt(a, 1)}`, (V[0] + A[0]) / 2, V[1] - 12, { size: 12, color: C('ink2'), mono: true });
       g.text(`b=${fmt(b, 1)}`, V[0] + 14, (V[1] + B[1]) / 2, { size: 12, color: C('ink2'), mono: true, align: 'left' });
       g.text(`c=${fmt(c, 2)}`, (A[0] + B[0]) / 2 + 16, (A[1] + B[1]) / 2 - 10, { size: 12, color: C('ink2'), mono: true });
-      /* 等式 */
+      /* Persamaan */
       g.badge(`${fmt(a * a, 1)} + ${fmt(b * b, 1)} = ${fmt(c * c, 1)}  ✓`, W * 0.74, H * 0.88, { color: C('acc'), border: C('acc'), size: 13 });
       g.dot(A[0], A[1], { r: 8, color: C('blue'), halo: true, cn: 'blue' });
       g.dot(B[0], B[1], { r: 8, color: C('green'), halo: true, cn: 'green' });
     });
-    const sA = M.slider({ label: '直角边 a', min: 1, max: 7, step: 0.5, value: 3 });
-    const sB = M.slider({ label: '直角边 b', min: 1, max: 7, step: 0.5, value: 4 });
+    const sA = M.slider({ label: 'Sisi siku a', min: 1, max: 7, step: 0.5, value: 3 });
+    const sB = M.slider({ label: 'Sisi siku b', min: 1, max: 7, step: 0.5, value: 4 });
     sA.input.addEventListener('input', () => { S.a = sA.val; sync(); });
     sB.input.addEventListener('input', () => { S.b = sB.val; sync(); });
     M.ctls = { sA, sB };
@@ -1766,16 +1766,16 @@ regModule({
   },
 });
 
-/* ---------------- G8·02 一次函数 ---------------- */
+/* ---------------- G8·02 Fungsi Linear ---------------- */
 regModule({
   id: 'g8-2', grade: 'g8', no: '02',
-  title: '一次函数 · 斜率与截距',
-  tags: ['函数', '一次函数', '图像'],
-  formula: `y = kx + b (k ≠ 0)<span class="dim">k 决定倾斜：k&gt;0 时 y 随 x 增大而增大；b 决定与 y 轴交点 (0, b)。</span>`,
-  hook: '出租车计价、手机话费——起步价是 b，每公里单价是 k，生活里到处都是一次函数。',
-  vizhint: '滑块或直接上下拖动直线，观察图像变化',
-  explain: 'k 是斜率：|k| 越大直线越陡，k 的正负决定上升还是下降；b 是截距：直线与 y 轴交于 (0, b)。上下拖动直线改变 b，斜率不变——平移不改变倾斜程度。',
-  tip: '画图两步走：先标 (0, b)，再用斜率 k = Δy/Δx 走格子。判断增减只看 k 的符号。',
+  title: 'Fungsi Linear · Gradien & Titik Potong',
+  tags: ['Fungsi', 'Fungsi Linear', 'Grafik'],
+  formula: `y = kx + b (k ≠ 0)<span class="dim">k menentukan kemiringan (gradien): jika k&gt;0, y naik saat x bertambah; b menentukan titik potong sumbu y di (0, b).</span>`,
+  hook: 'Tarif ojek online atau pulsa ponsel — biaya awal adalah b, tarif per km adalah k. Fungsi linear ada di sekitar kita.',
+  vizhint: 'Gunakan slider atau seret garis ke atas/bawah, amati perubahan grafik',
+  explain: 'k adalah gradien: makin besar |k| makin curam garisnya, tanda k menentukan garis naik atau turun. b adalah titik potong sumbu y di (0, b). Menggeser garis ke atas/bawah mengubah b tanpa mengubah gradien — translasi tidak mengubah kemiringan.',
+  tip: 'Menggambar grafik dua langkah: tandai titik (0, b), lalu gunakan gradien k = Δy/Δx untuk melangkah di kotak. Naik/turunnya fungsi cukup dilihat dari tanda k.',
   relate: ['g7-8', 'g9-2', 'g9-3'],
   build(M) {
     const S = M.S = { k: 1, b: 1 };
@@ -1786,10 +1786,10 @@ regModule({
       const { X, Y } = A;
       const f = x => S.k * x + S.b;
       g.line(X(-6), Y(f(-6)), X(6), Y(f(6)), { color: C('acc'), w: 3 });
-      /* y 截距 */
+      /* Titik potong sumbu y */
       g.dot(X(0), Y(S.b), { r: 7, color: C('green'), halo: true, cn: 'green' });
       g.text(`(0, ${fmt(S.b, 1)})`, X(0) + 12, Y(S.b) - 12, { size: 12, weight: 600, color: C('green'), mono: true, align: 'left' });
-      /* x 截距 */
+      /* Titik potong sumbu x */
       if (Math.abs(S.k) > 0.01) {
         const xr = -S.b / S.k;
         if (Math.abs(xr) <= 6) {
@@ -1797,7 +1797,7 @@ regModule({
           g.text(`(${fmt(xr, 2)}, 0)`, X(xr) + 6, Y(0) + 16, { size: 11.5, color: C('amber'), mono: true, align: 'left' });
         }
       }
-      /* 斜率三角形 */
+      /* Segitiga gradien */
       const x0 = 1.2, y0 = f(x0);
       g.line(X(x0), Y(y0), X(x0 + 1), Y(y0), { color: C('ink3'), w: 1.4, dash: [4, 3] });
       g.line(X(x0 + 1), Y(y0), X(x0 + 1), Y(f(x0 + 1)), { color: C('ink3'), w: 1.4, dash: [4, 3] });
@@ -1810,7 +1810,7 @@ regModule({
       s.input.addEventListener('input', () => { S[key] = s.val; sync(); });
       return s;
     };
-    M.ctls = { k: mk('斜率 k', 'k', -3, 3, 0.25), b: mk('截距 b', 'b', -4, 4, 0.5) };
+    M.ctls = { k: mk('Gradien k', 'k', -3, 3, 0.25), b: mk('Konstanta b', 'b', -4, 4, 0.5) };
     M.drag(
       (x, y) => {
         const A = g.axes(axesOpt());
@@ -1831,13 +1831,13 @@ regModule({
     );
     function sync() {
       const { k, b } = S;
-      const dir = k > 0 ? '上升 ↗（y 随 x 增大）' : k < 0 ? '下降 ↘（y 随 x 减小）' : '水平（不是一次函数）';
+      const dir = k > 0 ? 'Naik ↗ (y bertambah saat x bertambah)' : k < 0 ? 'Turun ↘ (y berkurang saat x bertambah)' : 'Mendatar (bukan fungsi linear)';
       let quad;
       if (Math.abs(k) < 0.01) quad = '—';
-      else if (k > 0) quad = b > 0 ? '一、二、三象限' : b < 0 ? '一、三、四象限' : '一、三象限';
-      else quad = b > 0 ? '一、二、四象限' : b < 0 ? '二、三、四象限' : '二、四象限';
+      else if (k > 0) quad = b > 0 ? 'Kuadran I, II, III' : b < 0 ? 'Kuadran I, III, IV' : 'Kuadran I, III';
+      else quad = b > 0 ? 'Kuadran I, II, IV' : b < 0 ? 'Kuadran II, III, IV' : 'Kuadran II, IV';
       M.hud([{ t: `k = ${fmt(k, 2)}` }, { t: `b = ${fmt(b, 2)}` }, { t: dir, c: k > 0 ? 'good' : k < 0 ? 'bad' : '' }]);
-      M.readout(`图像经过 <b>${quad}</b><br>与 y 轴交于 (0, ${fmt(b, 2)})${Math.abs(k) > 0.01 ? `，与 x 轴交于 (${fmt(-b / k, 2)}, 0)` : ''}`);
+      M.readout(`Grafik melewati <b>${quad}</b><br>Memotong sumbu y di (0, ${fmt(b, 2)})${Math.abs(k) > 0.01 ? `, memotong sumbu x di (${fmt(-b / k, 2)}, 0)` : ''}`);
     }
     M.sync = sync; sync();
   },
@@ -1849,26 +1849,26 @@ regModule({
   },
 });
 
-/* ---------------- G8·03 三角形内角和 ---------------- */
+/* ---------------- G8·03 Jumlah Sudut Dalam Segitiga ---------------- */
 regModule({
   id: 'g8-3', grade: 'g8', no: '03',
-  title: '三角形内角和 · 撕角拼一拼',
-  tags: ['三角形', '内角和', '证明'],
-  play: '撕角拼接',
-  formula: `∠A + ∠B + ∠C = 180°<span class="dim">过顶点作对边的平行线，用「内错角相等」即可把三个角拼成平角。</span>`,
-  hook: '把三角形的三个角撕下来拼在一起，正好拼成一条直线——180° 看得见。',
-  vizhint: '拖动三个顶点改变形状；点「撕角拼接」看证明',
-  explain: '无论三角形怎么变形，三个内角的和总是 180°。点击演示：∠B 和 ∠C 平移到顶点 A 处，与 ∠A 一起恰好拼成一个平角——这就是课本里平行线证明的动画版。',
-  tip: '外角 = 与它不相邻的两个内角之和。求角度时，这个结论常常比内角和更快。',
+  title: 'Jumlah Sudut Segitiga · Sobek & Susun',
+  tags: ['Segitiga', 'Jumlah Sudut', 'Pembuktian'],
+  play: 'Sobek & Susun',
+  formula: `∠A + ∠B + ∠C = 180°<span class="dim">Tarik garis sejajar sisi di depan titik sudut, gunakan "sudut dalam berseberangan sama besar" untuk menyusun ketiga sudut menjadi sudut lurus.</span>`,
+  hook: 'Sobek ketiga sudut segitiga lalu susun berdampingan, hasilnya tepat membentuk garis lurus — 180° terlihat jelas.',
+  vizhint: 'Seret ketiga titik sudut untuk mengubah bentuk; klik "Sobek & Susun" untuk melihat bukti',
+  explain: 'Bagaimanapun bentuk segitiganya, jumlah ketiga sudut dalamnya selalu 180°. Klik demo: ∠B dan ∠C digeser ke titik A, lalu bersama ∠A membentuk sudut lurus — versi animasi dari pembuktian garis sejajar di buku pelajaran.',
+  tip: 'Sudut luar = jumlah dua sudut dalam yang tidak bersisian dengannya. Saat mencari sudut, sifat ini sering lebih cepat daripada jumlah sudut dalam.',
   relate: ['g7-5', 'g8-1', 'g8-6'],
   build(M) {
-    const S = M.S = { A: [0, 0], B: [0, 0], C: [0, 0], t: 0 }; /* t: 拼接动画进度 */
+    const S = M.S = { A: [0, 0], B: [0, 0], C: [0, 0], t: 0 }; /* t: progres animasi penyusunan */
     const g = M.g;
     const defaultPts = () => {
       const W = M.W(), H = M.H();
       return { A: [W * 0.5, H * 0.24], B: [W * 0.26, H * 0.74], C: [W * 0.78, H * 0.74] };
     };
-    function angAt(P, Q, R) { /* 角 QPR（弧度） */
+    function angAt(P, Q, R) { /* Sudut QPR (radian) */
       const a1 = Math.atan2(Q[1] - P[1], Q[0] - P[0]);
       const a2 = Math.atan2(R[1] - P[1], R[0] - P[0]);
       let d = a2 - a1;
@@ -1892,7 +1892,7 @@ regModule({
       const { A, B, C: Cc } = S;
       const t = S.t;
       const angA = angAt(A, B, Cc), angB = angAt(B, A, Cc), angC = angAt(Cc, B, A);
-      /* 本体 */
+      /* Bangun utama */
       g.poly([A, B, Cc], { fill: rgba('acc', .06), color: C('ink'), w: 2 });
       const rr = 30;
       if (t < 1) {
@@ -1900,19 +1900,19 @@ regModule({
         wedgeDraw(B[0], B[1], angB.a1, angB.d, rr, 'blue', .35, '∠B');
         wedgeDraw(Cc[0], Cc[1], angC.a1, angC.d, rr, 'green', .35, '∠C');
       }
-      /* 拼接动画 */
+      /* Animasi penyusunan */
       if (t > 0) {
-        const phi = Math.atan2(Cc[1] - B[1], Cc[0] - B[0]); /* BC 方向 */
+        const phi = Math.atan2(Cc[1] - B[1], Cc[0] - B[0]); /* Arah BC */
         g.line(A[0] - 120 * Math.cos(phi), A[1] - 120 * Math.sin(phi), A[0] + 120 * Math.cos(phi), A[1] + 120 * Math.sin(phi),
           { color: C('ink3'), w: 1.5, dash: [6, 5], alpha: Math.min(1, t * 2) });
-        /* ∠A 固定 */
+        /* ∠A tetap */
         wedgeDraw(A[0], A[1], angA.a1, angA.d, rr + 8, 'red', .5, '∠A');
         /* ∠B: (θBA, θBC) -> (θAB, θAB + mB) */
         const mB = angB.d;
         const e1B = Math.atan2(B[1] - A[1], B[0] - A[0]);
         const b1 = lerp(angB.a1, e1B, t), bd = mB;
         wedgeDraw(lerp(B[0], A[0], t), lerp(B[1], A[1], t), b1, bd, rr + 8, 'blue', .5, '∠B');
-        /* ∠C: (θCA, θCB) -> (θAC, θAC + mC)，mC 与角 C 同号 */
+        /* ∠C: (θCA, θCB) -> (θAC, θAC + mC), tanda mC sama dengan sudut C */
         const mC = angC.d;
         const e1C = Math.atan2(Cc[1] - A[1], Cc[0] - A[0]);
         wedgeDraw(lerp(Cc[0], A[0], t), lerp(Cc[1], A[1], t), lerp(angC.a1, e1C, t), mC, rr + 8, 'green', .5, '∠C');
@@ -1944,7 +1944,7 @@ regModule({
         { t: `∠A = ${fmt(angAt(A, B, Cc).mag / RAD, 1)}°` },
         { t: `∠B = ${fmt(angAt(B, A, Cc).mag / RAD, 1)}°` },
         { t: `∠C = ${fmt(angAt(Cc, B, A).mag / RAD, 1)}°` },
-        { t: `和 = ${fmt(sum, 0)}°`, c: 'good' },
+        { t: `Jumlah = ${fmt(sum, 0)}°`, c: 'good' },
       ]);
     }
     M.sync = sync; sync();
@@ -1963,17 +1963,17 @@ function defaultInit(M) {
   return { A: [W * 0.5, H * 0.24], B: [W * 0.26, H * 0.74], C: [W * 0.78, H * 0.74] };
 }
 
-/* ---------------- G8·04 乘法公式 · 面积实验室 ---------------- */
+/* ---------------- G8·04 Rumus Perkalian · Lab Luas ---------------- */
 regModule({
   id: 'g8-4', grade: 'g8', no: '04',
-  title: '乘法公式 · 面积剪拼实验室',
-  tags: ['乘法公式', '因式分解', '面积法'],
-  play: '剪一剪，拼一拼',
-  formula: `(a+b)(a−b) = a<sup>2</sup> − b<sup>2</sup>&emsp;(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup><span class="dim">一块面积，两种读法——乘法公式就是「数格子」数出来的。</span>`,
-  hook: '一张正方形纸，剪一刀、拼一下，平方差公式就自己跑出来了。',
-  vizhint: '切换三种面积模型；平方差模式下点「剪拼」看动画',
-  explain: '面积不会骗人：大正方形减角上的小正方形，剩下的 L 形剪开重拼，正好是 (a+b)×(a−b) 的长方形；边长 a+b 的大正方形可以分成 a²、b² 和两块 ab。这就是公式的几何含义。',
-  tip: '看到「平方相减」想平方差，看到「和的平方」想三块面积。因式分解就是乘法的倒放。',
+  title: 'Perkalian Aljabar · Lab Potong & Susun Luas',
+  tags: ['Perkalian Aljabar', 'Pemfaktoran', 'Metode Luas'],
+  play: 'Potong & Susun',
+  formula: `(a+b)(a−b) = a<sup>2</sup> − b<sup>2</sup>&emsp;(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup><span class="dim">Satu luas, dua cara membaca — rumus perkalian aljabar lahir dari "menghitung kotak".</span>`,
+  hook: 'Selembar kertas persegi, potong sekali lalu susun ulang, rumus selisih dua kuadrat pun muncul dengan sendirinya.',
+  vizhint: 'Pilih salah satu dari tiga model luas; klik "Potong & Susun" di mode selisih kuadrat',
+  explain: 'Luas tidak pernah bohong: persegi besar dikurangi persegi kecil di pojok, sisa bangun L dipotong dan disusun ulang menjadi persegi panjang (a+b)×(a−b). Persegi bersisi a+b dapat dibagi menjadi a², b², dan dua buah ab. Inilah makna geometris rumusnya.',
+  tip: 'Melihat "kuadrat dikurangi kuadrat" ingat selisih dua kuadrat; melihat "kuadrat dari jumlah" ingat tiga bagian luas. Pemfaktoran adalah kebalikan dari perkalian.',
   relate: ['g8-1', 'g9-1'],
   build(M) {
     const S = M.S = { mode: 0, a: 5, b: 2, x: 3, p: 2, q: 3, t: 0 };
@@ -1987,21 +1987,21 @@ regModule({
       g.poly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { fill: rgba(col, .2), color: C(col), w: 1.6 });
       if (label) g.text(label, x + w / 2, y + h / 2, { size: Math.min(15, Math.min(w, h) * 0.32), weight: 700, color: labCol || C(col), mono: true });
     }
-    /* 平方差 */
+    /* Selisih dua kuadrat */
     function drawDiff(ctx, W, H) {
       const a = S.a, b = S.b, u = Math.min((H - 110) / (a + 1), (W * 0.42) / (a + 1));
       const x0 = W * 0.08, y0 = (H - a * u) / 2;
       const t = S.t;
-      /* 原图：a² 减去角上 b² */
+      /* Bangun awal: a² dikurangi b² di pojok */
       block(x0, y0, a * u, a * u, 'blue');
       g.text(`a = ${a}`, x0 + a * u / 2, y0 - 12, { size: 11.5, color: C('ink3'), mono: true });
       block(x0 + (a - b) * u, y0 + (a - b) * u, b * u, b * u, 'red', `b²`, 'red');
       g.poly([[x0, y0], [x0 + a * u, y0], [x0 + a * u, y0 + (a - b) * u], [x0 + (a - b) * u, y0 + (a - b) * u], [x0 + (a - b) * u, y0 + a * u], [x0, y0 + a * u]],
         { fill: rgba('acc', .14), color: C('acc'), w: 2, stroke: true });
       g.text(`a² − b² = ${fmt(a * a - b * b, 0)}`, x0 + a * u / 2 - b * u / 2, y0 + a * u / 2 + b * u / 4, { size: 14, weight: 700, color: C('acc'), mono: true });
-      /* 拼成的长方形：(a+b) × (a-b) */
+      /* Persegi panjang hasil susunan: (a+b) × (a-b) */
       const rx = W * 0.56, ry = y0 + (a * u - (a - b) * u) / 2;
-      const p1 = [x0, y0 + (a - b) * u, (a - b) * u, b * u];     /* 左下横条 -> 长条下部分? 简化：两块直接淡入到右侧 */
+      const p1 = [x0, y0 + (a - b) * u, (a - b) * u, b * u];     /* Disederhanakan: kedua bagian langsung muncul perlahan di kanan */
       const alpha = t;
       ctx.save(); ctx.globalAlpha = 0.15 + 0.85 * alpha;
       block(rx, ry, (a + b) * u * alpha + 40 * (1 - alpha), (a - b) * u, 'green', alpha > 0.6 ? `(a+b)(a−b) = ${fmt((a + b) * (a - b), 0)}` : '', 'green');
@@ -2013,7 +2013,7 @@ regModule({
       }
       g.arrow(W * 0.485, H * 0.5, W * 0.545, H * 0.5, { color: C('ink3'), w: 2, alpha: 0.3 + 0.7 * t });
     }
-    /* 完全平方 */
+    /* Kuadrat sempurna */
     function drawPerfect(ctx, W, H) {
       const a = S.a, b = S.b, s = a + b;
       const u = Math.min((H - 100) / s, (W * 0.6) / s);
@@ -2026,7 +2026,7 @@ regModule({
       g.text(`b = ${b}`, x0 + a * u + b * u / 2, y0 - 12, { size: 11.5, color: C('ink3'), mono: true });
       g.badge(`(a+b)² = ${s}² = ${s * s} = ${fmt(a * a, 0)} + ${fmt(2 * a * b, 0)} + ${fmt(b * b, 0)}`, W / 2, y0 + s * u + 24, { color: C('acc'), border: C('acc'), size: 12.5 });
     }
-    /* 十字相乘 */
+    /* Pemfaktoran bentuk x² + bx + c */
     function drawCross(ctx, W, H) {
       const x = S.x, p = S.p, q = S.q, sw = x + q, sh = x + p;
       const u = Math.min((H - 100) / sh, (W * 0.6) / sw);
@@ -2039,7 +2039,7 @@ regModule({
       g.text(`x+p = ${x + p}`, x0 - 30, y0 + sh * u / 2, { size: 11.5, color: C('ink3'), mono: true });
       g.badge(`(x+${p})(x+${q}) = x² + ${p + q}x + ${p * q}`, W / 2, y0 + sh * u + 24, { color: C('acc'), border: C('acc'), size: 12.5 });
     }
-    M.seg(['平方差 a²−b²', '完全平方 (a+b)²', '十字相乘'], i => { S.mode = i; S.t = 0; ctlShow(); M.redraw(); sync(); });
+    M.seg(['Selisih Kuadrat a²−b²', 'Kuadrat Sempurna (a+b)²', 'Pemfaktoran'], i => { S.mode = i; S.t = 0; ctlShow(); M.redraw(); sync(); });
     const sA = M.slider({ label: 'a', min: 2, max: 8, step: 1, value: 5, fmt: v => v });
     const sB = M.slider({ label: 'b', min: 1, max: 7, step: 1, value: 2, fmt: v => v });
     const sX = M.slider({ label: 'x', min: 2, max: 6, step: 1, value: 3, fmt: v => v });
@@ -2059,22 +2059,22 @@ regModule({
       sQ.el.style.display = S.mode === 2 ? '' : 'none';
     }
     M.act('play', () => {
-      if (S.mode !== 0) { M.toast('平方差模式下才有剪拼动画'); return; }
+      if (S.mode !== 0) { M.toast('Animasi potong & susun hanya ada di mode selisih kuadrat'); return; }
       S.t = 0; M.anim(1400, e => { S.t = e; });
     });
     function sync() {
       if (S.mode === 0) {
         const { a, b } = S;
         M.hud([{ t: `a² − b² = ${fmt(a * a - b * b, 0)}` }, { t: `(a+b)(a−b) = ${a + b}×${a - b} = ${fmt((a + b) * (a - b), 0)}`, c: 'good' }]);
-        M.readout(`两种算法数的是<b>同一块面积</b>：<br>a² − b² = (a+b)(a−b) = <b>${fmt(a * a - b * b, 0)}</b>`);
+        M.readout(`Kedua cara menghitung <b>luas yang sama</b>:<br>a² − b² = (a+b)(a−b) = <b>${fmt(a * a - b * b, 0)}</b>`);
       } else if (S.mode === 1) {
         const { a, b } = S;
         M.hud([{ t: `(a+b)² = ${(a + b)}² = ${fmt((a + b) ** 2, 0)}` }, { t: `a²+2ab+b² = ${fmt(a * a + 2 * a * b + b * b, 0)}`, c: 'good' }]);
-        M.readout(`大正方形 = 四块之和：<br>${fmt(a * a, 0)} + ${fmt(a * b, 0)} + ${fmt(a * b, 0)} + ${fmt(b * b, 0)} = <b>${fmt((a + b) ** 2, 0)}</b>`);
+        M.readout(`Persegi besar = jumlah empat bagian:<br>${fmt(a * a, 0)} + ${fmt(a * b, 0)} + ${fmt(a * b, 0)} + ${fmt(b * b, 0)} = <b>${fmt((a + b) ** 2, 0)}</b>`);
       } else {
         const { x, p, q } = S;
-        M.hud([{ t: `(x+${p})(x+${q})` }, { t: `一次项 ${p}+${q}=${p + q}`, c: 'acc' }, { t: `常数项 ${p}×${q}=${p * q}`, c: 'acc' }]);
-        M.readout(`十字相乘：找两个数 p、q，使 p+q = ${p + q}（一次项系数），p×q = ${p * q}（常数项）。`);
+        M.hud([{ t: `(x+${p})(x+${q})` }, { t: `Koef. x: ${p}+${q}=${p + q}`, c: 'acc' }, { t: `Konstanta: ${p}×${q}=${p * q}`, c: 'acc' }]);
+        M.readout(`Pemfaktoran: cari dua bilangan p dan q sehingga p+q = ${p + q} (koefisien x) dan p×q = ${p * q} (konstanta).`);
       }
     }
     M.sync = sync; ctlShow(); sync();
@@ -2092,19 +2092,19 @@ regModule({
   },
 });
 /* ================================================================
-   初二模块（下）：平行四边形 / 多边形内角和 / 图形变换 / 数据分析
+   Modul Kelas 8 (B): Jajar Genjang / Sudut Segi-n / Transformasi Geometri / Statistika
    ================================================================ */
 
-/* ---------------- G8·05 平行四边形 · 对角线的秘密 ---------------- */
+/* ---------------- G8·05 Jajar Genjang · Rahasia Diagonal ---------------- */
 regModule({
   id: 'g8-5', grade: 'g8', no: '05',
-  title: '平行四边形 · 对角线的秘密',
-  tags: ['四边形', '平行四边形', '对角线'],
-  formula: `平行四边形对角线互相平分：AO = OC，BO = OD<span class="dim">反之，对角线互相平分的四边形一定是平行四边形。</span>`,
-  hook: '晾衣架、伸缩门里全是平行四边形——它的对角线永远在中间「握手」。',
-  vizhint: '拖动 A、B、C 三个顶点，第四个顶点自动跟上',
-  explain: '拖动三个顶点，第四个顶点 D 始终满足 D = A + C − B，四边形保持平行四边形。量一量：两条对角线总是在中点处互相平分，AO = OC，BO = OD。',
-  tip: '判定平行四边形有好几条路：两组对边平行、两组对边相等、对角线互相平分……对角线这条最常被考。',
+  title: 'Jajar Genjang · Rahasia Diagonal',
+  tags: ['Segi Empat', 'Jajar Genjang', 'Diagonal'],
+  formula: `Diagonal jajar genjang saling membagi dua sama panjang: AO = OC, BO = OD<span class="dim">Sebaliknya, segi empat yang diagonalnya saling membagi dua sama panjang pasti merupakan jajar genjang.</span>`,
+  hook: 'Pintu pagar lipat dan jemuran lipat penuh dengan jajar genjang — kedua diagonalnya selalu bertemu tepat di tengah.',
+  vizhint: 'Seret titik sudut A, B, atau C; titik keempat otomatis mengikuti',
+  explain: 'Seret tiga titik sudut, titik keempat D selalu memenuhi D = A + C − B sehingga bangun tetap berbentuk jajar genjang. Amati ukurannya: kedua diagonal selalu saling membagi dua di titik tengah O, AO = OC dan BO = OD.',
+  tip: 'Ada beberapa cara membuktikan jajar genjang: dua pasang sisi sejajar, dua pasang sisi sama panjang, atau diagonal saling membagi dua sama panjang — sifat diagonal ini paling sering diujikan.',
   relate: ['g8-3', 'g8-7'],
   build(M) {
     const S = M.S = { A: [0, 0], B: [0, 0], C: [0, 0] };
@@ -2118,10 +2118,10 @@ regModule({
       const D = [A[0] + Cc[0] - B[0], A[1] + Cc[1] - B[1]];
       const O = [(A[0] + Cc[0]) / 2, (A[1] + Cc[1]) / 2];
       g.poly([A, B, Cc, D], { fill: rgba('acc', .08), color: C('ink'), w: 2 });
-      /* 对边平行的标记（小箭头略） */
+      /* Sisi berhadapan sejajar */
       g.line(A[0], A[1], Cc[0], Cc[1], { color: C('blue'), w: 2 });
       g.line(B[0], B[1], D[0], D[1], { color: C('red'), w: 2 });
-      /* 中点与等长刻度 */
+      /* Titik tengah dan tanda sama panjang */
       const tick = (P, Q, col) => {
         const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
         const dx = Q[0] - P[0], dy = Q[1] - P[1], L = Math.hypot(dx, dy) || 1;
@@ -2139,7 +2139,7 @@ regModule({
       });
       const AO = dist(A[0], A[1], O[0], O[1]) / 30, OC = dist(Cc[0], Cc[1], O[0], O[1]) / 30;
       const BO = dist(B[0], B[1], O[0], O[1]) / 30, OD = dist(D[0], D[1], O[0], O[1]) / 30;
-      g.badge(`AO = OC = ${fmt(AO, 2)}，BO = OD = ${fmt(BO, 2)}`, W / 2, H * 0.94, { color: C('acc'), border: C('acc'), size: 12.5 });
+      g.badge(`AO = OC = ${fmt(AO, 2)}, BO = OD = ${fmt(BO, 2)}`, W / 2, H * 0.94, { color: C('acc'), border: C('acc'), size: 12.5 });
     });
     M.drag(
       (x, y) => {
@@ -2148,7 +2148,7 @@ regModule({
       },
       (k, x, y) => { S[k] = [clamp(x, 18, M.W() - 18), clamp(y, 18, M.H() - 18)]; }
     );
-    M.hud([{ t: '拖动顶点试试：两条对角线永远互相平分', c: 'acc' }]);
+    M.hud([{ t: 'Coba seret titik sudut: kedua diagonal selalu saling membagi dua', c: 'acc' }]);
   },
   reset(M) {
     const W = M.W(), H = M.H();
@@ -2162,16 +2162,16 @@ regModule({
   },
 });
 
-/* ---------------- G8·06 多边形内角和 ---------------- */
+/* ---------------- G8·06 Jumlah Sudut Dalam Segi-n ---------------- */
 regModule({
   id: 'g8-6', grade: 'g8', no: '06',
-  title: '多边形内角和 · 三角形切片',
-  tags: ['多边形', '内角和', '化归'],
-  formula: `n 边形内角和 = (n − 2) × 180°<span class="dim">从一个顶点出发连对角线，把 n 边形切成 (n−2) 个三角形。</span>`,
-  hook: '不管多少边的多边形，都能切成三角形——内角和就是「三角形个数 × 180°」。',
-  vizhint: '滑块改变边数；也可拖动顶点变形',
-  explain: '从一个顶点向其余不相邻的顶点连对角线，n 边形被切成 (n−2) 个三角形。每个三角形贡献 180°，所以内角和是 (n−2)×180°。拖动顶点改变形状，只要不自交，内角和不变。',
-  tip: '外角和永远是 360°，与边数无关。正多边形每个内角 = (n−2)×180°/n。',
+  title: 'Jumlah Sudut Segi-n · Potongan Segitiga',
+  tags: ['Poligon', 'Jumlah Sudut', 'Triangulasi'],
+  formula: `Jumlah sudut dalam segi-n = (n − 2) × 180°<span class="dim">Tarik diagonal dari satu titik sudut untuk membagi segi-n menjadi (n−2) buah segitiga.</span>`,
+  hook: 'Berapa pun jumlah sisinya, poligon selalu bisa dipotong menjadi segitiga — jumlah sudutnya adalah "banyak segitiga × 180°".',
+  vizhint: 'Ubah jumlah sisi dengan slider, atau seret titik sudut untuk mengubah bentuk',
+  explain: 'Tarik diagonal dari satu titik sudut ke semua titik sudut yang tidak berdekatan, segi-n terbagi menjadi (n−2) segitiga. Tiap segitiga menyumbang 180°, sehingga jumlah sudut dalamnya (n−2)×180°. Selama sisi tidak saling berpotongan, jumlah sudutnya tetap.',
+  tip: 'Jumlah sudut luar poligon selalu 360°, tidak bergantung jumlah sisi. Pada segi-n beraturan, tiap sudut dalam = (n−2)×180°/n.',
   relate: ['g8-3', 'g7-5'],
   build(M) {
     const S = M.S = { n: 5, pts: [], dragged: false };
@@ -2208,7 +2208,7 @@ regModule({
       const pts = S.pts;
       if (!pts.length) return;
       const n = pts.length;
-      /* 三角剖分 */
+      /* Triangulasi */
       const cols = ['blue', 'green', 'amber', 'red', 'teal', 'purple'];
       for (let i = 1; i < n - 1; i++) {
         g.poly([pts[0], pts[i], pts[i + 1]], { fill: rgba(cols[(i - 1) % cols.length], .12), stroke: false });
@@ -2220,9 +2220,9 @@ regModule({
         const cx2 = pts.reduce((s, q) => s + q[0], 0) / n, cy2 = pts.reduce((s, q) => s + q[1], 0) / n;
         g.text(String.fromCharCode(65 + i), p[0] + (p[0] - cx2) * 0.16, p[1] + (p[1] - cy2) * 0.16, { size: 12, weight: 700, color: C('ink2') });
       });
-      g.text(`切成 ${n - 2} 个三角形`, W / 2, H * 0.06 + 12, { size: 13, weight: 600, color: C('ink2') });
+      g.text(`Terbagi menjadi ${n - 2} segitiga`, W / 2, H * 0.06 + 12, { size: 13, weight: 600, color: C('ink2') });
     });
-    const sn = M.slider({ label: '边数 n', min: 3, max: 10, step: 1, value: 5, fmt: v => v });
+    const sn = M.slider({ label: 'Jumlah sisi n', min: 3, max: 10, step: 1, value: 5, fmt: v => v });
     sn.input.addEventListener('input', () => { S.n = sn.val; makeRegular(S.n); sync(); });
     M.ctls = { sn };
     M.drag(
@@ -2236,8 +2236,8 @@ regModule({
       const n = S.n;
       const theory = (n - 2) * 180;
       const meas = angleSum(S.pts);
-      M.hud([{ t: `n = ${n}` }, { t: `(n−2)×180° = ${theory}°`, c: 'acc' }, { t: `实测内角和 ≈ ${fmt(meas, 0)}°`, c: Math.abs(meas - theory) < 3 ? 'good' : 'bad' }]);
-      M.readout(`${n} 边形 = <b>${n - 2}</b> 个三角形 → 内角和 = ${n - 2} × 180° = <b>${theory}°</b>`);
+      M.hud([{ t: `n = ${n}` }, { t: `(n−2)×180° = ${theory}°`, c: 'acc' }, { t: `Hasil ukur ≈ ${fmt(meas, 0)}°`, c: Math.abs(meas - theory) < 3 ? 'good' : 'bad' }]);
+      M.readout(`Segi-${n} = <b>${n - 2}</b> segitiga → Jumlah sudut = ${n - 2} × 180° = <b>${theory}°</b>`);
     }
     M.mkReg = makeRegular;
     M.sync = sync;
@@ -2250,21 +2250,21 @@ regModule({
   },
 });
 
-/* ---------------- G8·07 图形的平移、旋转与轴对称 ---------------- */
+/* ---------------- G8·07 Transformasi Geometri: Translasi, Rotasi & Refleksi ---------------- */
 regModule({
   id: 'g8-7', grade: 'g8', no: '07',
-  title: '图形的平移、旋转与轴对称',
-  tags: ['图形变换', '平移', '旋转', '轴对称'],
-  formula: `三种变换都不改变图形的形状与大小（全等变换）<span class="dim">平移看向量，旋转看中心与角度，轴对称看对称轴。</span>`,
-  hook: '电梯上下是平移，方向盘是旋转，照镜子是轴对称——变换就在你身边。',
-  vizhint: '切换变换类型；拖动手柄控制变换',
-  explain: '平移由向量决定：对应点连线平行且相等；旋转由中心和角度决定：对应点到旋转中心距离相等；轴对称的对应点连线被对称轴垂直平分。三种变换前后图形全等。',
-  tip: '找变换三要素：平移找「方向+距离」，旋转找「中心+角度+方向」，轴对称找「对称轴」。',
+  title: 'Transformasi Geometri · Translasi, Rotasi & Refleksi',
+  tags: ['Transformasi', 'Translasi', 'Rotasi', 'Refleksi'],
+  formula: `Ketiga transformasi tidak mengubah bentuk maupun ukuran bangun (transformasi kongruen)<span class="dim">Translasi ditentukan vektor geser, rotasi oleh pusat &amp; sudut, refleksi oleh sumbu cermin.</span>`,
+  hook: 'Lift naik-turun adalah translasi, setir mobil adalah rotasi, bercermin adalah refleksi — transformasi ada di sekitar kita.',
+  vizhint: 'Pilih jenis transformasi, lalu seret titik kendali untuk mengaturnya',
+  explain: 'Translasi ditentukan oleh vektor: garis penghubung titik bersesuaian sejajar dan sama panjang. Rotasi ditentukan oleh pusat dan sudut: jarak titik bersesuaian ke pusat putar sama. Pada refleksi, sumbu cermin membagi dua tegak lurus ruas penghubung titik dan bayangannya.',
+  tip: 'Kenali tiga unsurnya: translasi (arah + jarak), rotasi (pusat + sudut + arah), refleksi (sumbu pencerminan).',
   relate: ['g7-7', 'g8-5', 'g9-5'],
   build(M) {
     const S = M.S = { mode: 0, vx: 120, vy: -60, ang: 60, axisX: 0 };
     const g = M.g;
-    /* L 形旗帜（局部坐标） */
+    /* Bendera bentuk L (koordinat lokal) */
     const shape = [[0, 0], [52, 0], [52, -18], [22, -18], [22, -52], [0, -52]];
     const basePos = () => {
       const W = M.W(), H = M.H();
@@ -2285,36 +2285,36 @@ regModule({
         orig.forEach((p, i) => g.line(p[0], p[1], img[i][0], img[i][1], { color: C('ink3'), w: 1.2, dash: [4, 4] }));
         g.arrow(orig[1][0], orig[1][1], orig[1][0] + S.vx, orig[1][1] + S.vy, { color: C('acc'), w: 2.5 });
         g.dot(orig[1][0] + S.vx, orig[1][1] + S.vy, { r: 8, color: C('acc'), halo: true });
-        hint = `平移向量 (${fmt(S.vx / 30, 1)}, ${fmt(-S.vy / 30, 1)})`;
+        hint = `Vektor translasi (${fmt(S.vx / 30, 1)}, ${fmt(-S.vy / 30, 1)})`;
       } else if (S.mode === 1) {
         const cx = W * 0.5, cy = H * 0.72, a = S.ang * RAD;
         img = orig.map(p => rot(p, cx, cy, a));
         g.dot(cx, cy, { r: 6, color: C('amber'), halo: true, cn: 'amber' });
-        g.text('旋转中心 O', cx, cy + 18, { size: 11.5, color: C('amber') });
+        g.text('Pusat rotasi O', cx, cy + 18, { size: 11.5, color: C('amber') });
         const r0 = dist(cx, cy, orig[1][0], orig[1][1]);
         g.arc(cx, cy, r0, Math.atan2(orig[1][1] - cy, orig[1][0] - cx), Math.atan2(orig[1][1] - cy, orig[1][0] - cx) + a, { color: C('ink3'), w: 1.3, dash: [4, 4], ccw: a < 0 });
         g.arrow(cx + (r0 + 18) * Math.cos(a / 2 - Math.PI / 2), cy + (r0 + 18) * Math.sin(a / 2 - Math.PI / 2),
           cx + (r0 + 18) * Math.cos(a - Math.PI / 2), cy + (r0 + 18) * Math.sin(a - Math.PI / 2), { color: C('acc'), w: 2 });
         g.dot(cx + (r0 + 18) * Math.cos(a - Math.PI / 2), cy + (r0 + 18) * Math.sin(a - Math.PI / 2), { r: 8, color: C('acc'), halo: true });
-        hint = `旋转角 ${fmt(S.ang, 0)}°（逆时针为正）`;
+        hint = `Sudut rotasi ${fmt(S.ang, 0)}° (berlawanan jarum jam = positif)`;
       } else {
         const ax = S.axisX || W * 0.5;
         img = orig.map(p => [2 * ax - p[0], p[1]]);
         g.line(ax, 16, ax, H - 16, { color: C('amber'), w: 2, dash: [8, 6] });
-        g.text('对称轴', ax, 12, { size: 11.5, color: C('amber') });
+        g.text('Sumbu cermin', ax, 12, { size: 11.5, color: C('amber') });
         orig.forEach((p, i) => g.line(p[0], p[1], img[i][0], img[i][1], { color: C('ink3'), w: 1.2, dash: [4, 4] }));
         g.dot(ax, 16 + (H - 32) / 2, { r: 0, color: 'transparent' });
         g.dot((orig[2][0] + img[2][0]) / 2, orig[2][1], { r: 7, color: C('acc'), halo: true });
-        hint = '对应点连线被对称轴垂直平分';
+        hint = 'Ruas penghubung titik & bayangan dibagi dua tegak lurus oleh sumbu';
       }
       g.poly(orig, { fill: rgba('blue', .15), color: C('blue'), w: 2 });
       g.poly(img, { fill: rgba('red', .15), color: C('red'), w: 2, dash: [6, 4] });
-      g.text('原图', orig[4][0] - 20, orig[4][1] - 8, { size: 11.5, color: C('blue') });
-      g.text(S.mode === 0 ? '平移后' : S.mode === 1 ? '旋转后' : '对称后', img[4][0] - 20, img[4][1] - 8, { size: 11.5, color: C('red') });
+      g.text('Asal', orig[4][0] - 20, orig[4][1] - 8, { size: 11.5, color: C('blue') });
+      g.text(S.mode === 0 ? 'Hasil translasi' : S.mode === 1 ? 'Hasil rotasi' : 'Hasil refleksi', img[4][0] - 20, img[4][1] - 8, { size: 11.5, color: C('red') });
       g.badge(hint, W / 2, H * 0.93, { color: C('acc'), border: C('acc'), size: 12 });
     });
-    M.seg(['平移', '旋转', '轴对称'], i => { S.mode = i; M.redraw(); });
-    const sAng = M.slider({ label: '旋转角', min: -180, max: 180, step: 5, value: 60, fmt: v => v + '°' });
+    M.seg(['Translasi', 'Rotasi', 'Refleksi'], i => { S.mode = i; M.redraw(); });
+    const sAng = M.slider({ label: 'Sudut rotasi', min: -180, max: 180, step: 5, value: 60, fmt: v => v + '°' });
     sAng.input.addEventListener('input', () => { S.ang = sAng.val; });
     sAng.el.style.display = 'none';
     M.ctls = { sAng };
@@ -2355,7 +2355,7 @@ regModule({
         }
       }
     );
-    M.hud([{ t: '变换前后的图形全等：形状、大小不变', c: 'acc' }]);
+    M.hud([{ t: 'Bangun sebelum & sesudah transformasi kongruen: bentuk & ukuran tetap', c: 'acc' }]);
   },
   reset(M) { Object.assign(M.S, { mode: 0, vx: 120, vy: -60, ang: 60, axisX: 0 }); M.ctls.sAng.set(60); },
   random(M) {
@@ -2366,16 +2366,16 @@ regModule({
   },
 });
 
-/* ---------------- G8·08 数据分析 · 会跑的平均数 ---------------- */
+/* ---------------- G8·08 Statistika · Rata-rata yang Mudah Terpengaruh ---------------- */
 regModule({
   id: 'g8-8', grade: 'g8', no: '08',
-  title: '数据分析 · 会跑的平均数',
-  tags: ['统计', '平均数', '中位数'],
-  formula: `平均数 x̄ = (x₁+x₂+…+xₙ)/n；中位数 = 排序后的「正中间」<span class="dim">平均数敏感，易被极端值拉跑；中位数稳健，不受极端值影响。</span>`,
-  hook: '工资被「平均」了？因为平均数会被极端值拖着跑，中位数才更懂普通人。',
-  vizhint: '上下拖动柱子改数据；点「加入极端值」看平均数跑路',
-  explain: '红线是平均数，蓝线是中位数。拖动柱子观察两者的反应，再点「加入极端值」：平均数立刻被拽走，中位数却几乎不动——这就是「稳健性」的差别。',
-  tip: '有极端值或分布偏斜时用中位数描述「一般水平」；要利用全部数据信息时用平均数。',
+  title: 'Statistika · Rata-rata (Mean) vs Median',
+  tags: ['Statistika', 'Rata-rata', 'Median'],
+  formula: `Rata-rata x̄ = (x₁+x₂+…+xₙ)/n; Median = nilai tengah setelah data diurutkan<span class="dim">Rata-rata sensitif dan mudah tertarik oleh nilai ekstrem; median lebih stabil terhadap pencilan.</span>`,
+  hook: 'Mengapa rata-rata gaji sering terasa tinggi? Karena rata-rata mudah ditarik nilai ekstrem, sedangkan median lebih mencerminkan mayoritas.',
+  vizhint: 'Seret batang ke atas/bawah untuk mengubah data; klik "Tambah Nilai Ekstrem"',
+  explain: 'Garis merah adalah rata-rata (mean), garis biru adalah median. Seret batang untuk melihat respons keduanya, lalu klik "Tambah Nilai Ekstrem": rata-rata langsung melonjak, sedangkan median hampir tidak bergeser.',
+  tip: 'Gunakan median saat data memiliki nilai ekstrem atau miring; gunakan rata-rata saat ingin melibatkan seluruh nilai data.',
   relate: ['g9-8', 'g8-2'],
   build(M) {
     const S = M.S = { data: [8, 5, 9, 6, 10, 7, 4] };
@@ -2407,9 +2407,9 @@ regModule({
         g.dot(x + w / 2, baseY - h, { r: 7, color: C('acc'), halo: true });
       });
       g.line(pad - 14, baseY - mean * sc, W - pad + 14, baseY - mean * sc, { color: C('red'), w: 2.2, dash: [7, 4] });
-      g.text(`平均数 ${fmt(mean, 2)}`, W - pad + 12, baseY - mean * sc - 12, { size: 12, weight: 700, color: C('red'), mono: true, align: 'right' });
+      g.text(`Rata-rata ${fmt(mean, 2)}`, W - pad + 12, baseY - mean * sc - 12, { size: 12, weight: 700, color: C('red'), mono: true, align: 'right' });
       g.line(pad - 14, baseY - median * sc, W - pad + 14, baseY - median * sc, { color: C('blue'), w: 2.2, dash: [3, 4] });
-      g.text(`中位数 ${fmt(median, 2)}`, pad - 12, baseY - median * sc - 12, { size: 12, weight: 700, color: C('blue'), mono: true, align: 'left' });
+      g.text(`Median ${fmt(median, 2)}`, pad - 12, baseY - median * sc - 12, { size: 12, weight: 700, color: C('blue'), mono: true, align: 'left' });
     });
     M.drag(
       (x, y) => {
@@ -2426,15 +2426,15 @@ regModule({
         sync();
       }
     );
-    M.btn('⚡ 加入极端值', () => {
+    M.btn('⚡ Nilai Ekstrem', () => {
       S.data[randInt(0, S.data.length - 1)] = 22;
       sync();
-      M.toast('极端值出现了！看平均数被拽走多少');
+      M.toast('Nilai ekstrem masuk! Lihat seberapa jauh rata-rata tertarik');
     });
     function sync() {
       const { mean, median } = stat();
-      M.hud([{ t: `平均数 = ${fmt(mean, 2)}`, c: 'bad' }, { t: `中位数 = ${fmt(median, 2)}` }, { t: `差距 = ${fmt(Math.abs(mean - median), 2)}`, c: 'acc' }]);
-      M.readout(`数据：${S.data.join(', ')}<br>平均数 <b>${fmt(mean, 2)}</b> ｜ 中位数 <b>${fmt(median, 2)}</b>`);
+      M.hud([{ t: `Rata-rata = ${fmt(mean, 2)}`, c: 'bad' }, { t: `Median = ${fmt(median, 2)}` }, { t: `Selisih = ${fmt(Math.abs(mean - median), 2)}`, c: 'acc' }]);
+      M.readout(`Data: ${S.data.join(', ')}<br>Rata-rata <b>${fmt(mean, 2)}</b> ｜ Median <b>${fmt(median, 2)}</b>`);
     }
     M.sync = sync; sync();
   },
@@ -2442,19 +2442,19 @@ regModule({
   random(M) { M.S.data = Array.from({ length: 7 }, () => randInt(2, 16)); M.sync(); },
 });
 /* ================================================================
-   初三模块（上）：一元二次方程 / 二次函数 / 反比例函数 / 锐角三角函数
+   Modul Kelas 9 (A): Persamaan Kuadrat / Fungsi Kuadrat / Perbandingan Berbalik Nilai / Trigonometri
    ================================================================ */
 
-/* ---------------- G9·01 一元二次方程 · Δ 定根的个数 ---------------- */
+/* ---------------- G9·01 Persamaan Kuadrat · Δ Menentukan Jumlah Akar ---------------- */
 regModule({
   id: 'g9-1', grade: 'g9', no: '01',
-  title: '一元二次方程 · Δ 决定根的个数',
-  tags: ['一元二次方程', '判别式', '求根公式'],
-  formula: `x = <span class="fr"><b>−b ± √<span class="rt">b<sup>2</sup>−4ac</span></b><s>2a</s></span>，Δ = b<sup>2</sup> − 4ac<span class="dim">Δ&gt;0 两个不等实根；Δ=0 两个相等实根；Δ&lt;0 没有实数根。</span>`,
-  hook: '抛物线与 x 轴有几个交点，方程就有几个实数根——判别式 Δ 是它们的「预报员」。',
-  vizhint: '滑块调节 a、b、c，观察抛物线与 x 轴的交点',
-  explain: '方程 ax²+bx+c=0 的根，就是抛物线 y=ax²+bx+c 与 x 轴交点的横坐标。Δ = b²−4ac 提前告诉你交点个数：正则两个，零则相切，负则不相交。',
-  tip: '解方程前先算 Δ：Δ<0 直接写「无实数根」；Δ≥0 再套求根公式。能因式分解时优先分解。',
+  title: 'Persamaan Kuadrat · Diskriminan Δ & Jumlah Akar',
+  tags: ['Persamaan Kuadrat', 'Diskriminan', 'Rumus ABC'],
+  formula: `x = <span class="fr"><b>−b ± √<span class="rt">b<sup>2</sup>−4ac</span></b><s>2a</s></span>, Δ = b<sup>2</sup> − 4ac<span class="dim">Δ&gt;0: dua akar real berbeda; Δ=0: dua akar real kembar; Δ&lt;0: tidak memiliki akar real.</span>`,
+  hook: 'Berapa kali parabola memotong sumbu x, sebanyak itulah akar real persamaannya — diskriminan Δ adalah "peramal" jumlah akarnya.',
+  vizhint: 'Atur a, b, c dengan slider, amati titik potong parabola dengan sumbu x',
+  explain: 'Akar persamaan ax²+bx+c=0 adalah absis titik potong parabola y=ax²+bx+c dengan sumbu x. Diskriminan Δ = b²−4ac langsung memberi tahu jumlah titik potongnya: positif (dua titik), nol (menyinggung), negatif (tidak memotong).',
+  tip: 'Sebelum menghitung akar, cek Δ dulu: jika Δ<0 langsung simpulkan "tidak ada akar real"; jika Δ≥0 gunakan rumus ABC atau pemfaktoran bila mudah.',
   relate: ['g9-2', 'g8-4'],
   build(M) {
     const S = M.S = { a: 1, b: -2, c: -3 };
@@ -2477,13 +2477,13 @@ regModule({
       }
       ctx.strokeStyle = C('acc'); ctx.lineWidth = 2.8; ctx.stroke();
       ctx.restore();
-      /* 顶点 */
+      /* Titik puncak */
       const h = -b / (2 * a), k = f(h);
       if (Math.abs(h) <= 7 && Math.abs(k) <= 6) {
         g.line(X(h), Y(6), X(h), Y(-6), { color: C('ink3'), w: 1, dash: [4, 5] });
         g.dot(X(h), Y(k), { r: 6, color: C('amber'), halo: true, cn: 'amber' });
       }
-      /* 根 */
+      /* Akar persamaan */
       const D = b * b - 4 * a * c;
       if (D >= 0) {
         const r1 = (-b - Math.sqrt(D)) / (2 * a), r2 = (-b + Math.sqrt(D)) / (2 * a);
@@ -2494,7 +2494,7 @@ regModule({
           }
         });
       }
-      const dLab = D > 0 ? 'Δ > 0 · 两个交点' : D === 0 ? 'Δ = 0 · 相切' : 'Δ < 0 · 无交点';
+      const dLab = D > 0 ? 'Δ > 0 · 2 titik potong' : D === 0 ? 'Δ = 0 · Menyinggung' : 'Δ < 0 · Tanpa titik potong';
       g.badge(dLab, W * 0.76, H * 0.10, { color: D > 0 ? C('green') : D === 0 ? C('amber') : C('red'), border: D > 0 ? C('green') : D === 0 ? C('amber') : C('red'), size: 12.5 });
     });
     const mk = (label, key, min, max, step) => {
@@ -2513,11 +2513,11 @@ regModule({
       M.hud([{ t: `Δ = ${fmt(b, 1)}² − 4·${fmt(a, 1)}·${fmt(c, 1)} = ${fmt(D, 1)}`, c: D > 0 ? 'good' : D === 0 ? '' : 'bad' }]);
       if (D > 0) {
         const r1 = (-b - Math.sqrt(D)) / (2 * a), r2 = (-b + Math.sqrt(D)) / (2 * a);
-        M.readout(`Δ = <b>${fmt(D, 1)}</b> &gt; 0，有两个不等实根：<br>x₁ = <b>${fmt(Math.min(r1, r2), 2)}</b>，x₂ = <b>${fmt(Math.max(r1, r2), 2)}</b>`);
+        M.readout(`Δ = <b>${fmt(D, 1)}</b> &gt; 0, memiliki dua akar real berbeda:<br>x₁ = <b>${fmt(Math.min(r1, r2), 2)}</b>, x₂ = <b>${fmt(Math.max(r1, r2), 2)}</b>`);
       } else if (Math.abs(D) < 1e-9) {
-        M.readout(`Δ = <b>0</b>，有两个相等实根：x₁ = x₂ = <b>${fmt(-b / (2 * a), 2)}</b>`);
+        M.readout(`Δ = <b>0</b>, memiliki dua akar real kembar: x₁ = x₂ = <b>${fmt(-b / (2 * a), 2)}</b>`);
       } else {
-        M.readout(`Δ = <b>${fmt(D, 1)}</b> &lt; 0，方程<b class="bad">没有实数根</b>。`);
+        M.readout(`Δ = <b>${fmt(D, 1)}</b> &lt; 0, persamaan <b class="bad">tidak memiliki akar real</b>.`);
       }
     }
     M.sync = sync; sync();
@@ -2527,7 +2527,7 @@ regModule({
     M.ctls.a.set(1); M.ctls.b.set(-2); M.ctls.c.set(-3); M.sync();
   },
   random(M) {
-    /* 一半概率生成整数根 */
+    /* Peluang 50% menghasilkan akar bilangan bulat */
     if (Math.random() < 0.5) {
       const r1 = randInt(-4, 4), r2 = randInt(-4, 4);
       const a = pick([1, 1, 1, -1]);
@@ -2541,17 +2541,17 @@ regModule({
   },
 });
 
-/* ---------------- G9·02 二次函数 · 顶点去哪了 ---------------- */
+/* ---------------- G9·02 Fungsi Kuadrat · Posisi Titik Puncak ---------------- */
 regModule({
   id: 'g9-2', grade: 'g9', no: '02',
-  title: '二次函数 · 顶点去哪了',
-  tags: ['二次函数', '顶点式', '抛物线'],
-  play: '变换演示',
-  formula: `y = a(x − h)<sup>2</sup> + k，顶点 (h, k)，对称轴 x = h<span class="dim">|a| 管开口胖瘦，a 的正负管开口方向。一般式系数：b = −2ah，c = ah² + k。</span>`,
-  hook: '抛物线是会「搬家」的：h 左右搬，k 上下搬，a 把它捏胖捏瘦。',
-  vizhint: '滑块调参，或直接拖动顶点搬家',
-  explain: '顶点式 y = a(x−h)² + k 直接读出顶点 (h, k) 与对称轴。拖动顶点，b、c 随之联动；改变 a，开口大小与方向立刻变化。三种参数各管一件事，互不越权。',
-  tip: '看到一般式先配方成顶点式；看到顶点式能直接写出最值：a>0 时最小值 k，a<0 时最大值 k。',
+  title: 'Fungsi Kuadrat · Menggeser Titik Puncak',
+  tags: ['Fungsi Kuadrat', 'Bentuk Puncak', 'Parabola'],
+  play: 'Demo Transformasi',
+  formula: `y = a(x − h)<sup>2</sup> + k, titik puncak (h, k), sumbu simetri x = h<span class="dim">|a| mengatur lebar bukaan, tanda a mengatur arah bukaan. Bentuk umum: b = −2ah, c = ah² + k.</span>`,
+  hook: 'Parabola bisa "pindah rumah": h menggeser kiri-kanan, k menggeser atas-bawah, dan a mengatur lebar serta arah bukaannya.',
+  vizhint: 'Ubah parameter lewat slider, atau seret titik puncak langsung',
+  explain: 'Bentuk puncak y = a(x−h)² + k langsung memperlihatkan titik puncak (h, k) dan sumbu simetri x = h. Saat titik puncak digeser, b dan c otomatis berubah; mengubah a langsung mengubah lebar dan arah bukaan parabola.',
+  tip: 'Dari bentuk umum, lengkapi kuadrat sempurna ke bentuk puncak; dari bentuk puncak langsung terbaca nilai ekstrem: a>0 punya nilai minimum k, a<0 punya nilai maksimum k.',
   relate: ['g9-1', 'g8-2'],
   build(M) {
     const S = M.S = { a: 1, h: 0, k: 0 };
@@ -2562,7 +2562,7 @@ regModule({
       const { X, Y } = A;
       const { a, h, k } = S;
       const f = x => a * (x - h) * (x - h) + k;
-      /* 参考抛物线 y=x² */
+      /* Parabola referensi y=x² */
       ctx.save();
       ctx.beginPath();
       let st = false;
@@ -2573,7 +2573,7 @@ regModule({
       }
       ctx.strokeStyle = C('line2'); ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]); ctx.stroke();
       ctx.restore();
-      /* 主抛物线 */
+      /* Parabola utama */
       ctx.save();
       ctx.beginPath(); st = false;
       for (let px = 0; px <= W; px += 3) {
@@ -2583,11 +2583,11 @@ regModule({
       }
       ctx.strokeStyle = C('acc'); ctx.lineWidth = 2.8; ctx.stroke();
       ctx.restore();
-      /* 对称轴与顶点 */
+      /* Sumbu simetri dan titik puncak */
       g.line(X(h), Y(6), X(h), Y(-6), { color: C('amber'), w: 1.4, dash: [6, 5] });
       g.text(`x = ${fmt(h, 1)}`, X(h) + 4, Y(5.6), { size: 11.5, color: C('amber'), mono: true, align: 'left' });
       g.dot(X(h), Y(k), { r: 9, color: C('red'), halo: true, cn: 'red' });
-      g.text(`顶点 (${fmt(h, 1)}, ${fmt(k, 1)})`, X(h) + 14, Y(k) + (a > 0 ? 18 : -14), { size: 12.5, weight: 700, color: C('red'), mono: true, align: 'left' });
+      g.text(`Puncak (${fmt(h, 1)}, ${fmt(k, 1)})`, X(h) + 14, Y(k) + (a > 0 ? 18 : -14), { size: 12.5, weight: 700, color: C('red'), mono: true, align: 'left' });
       g.text(`y = ${fmt(a, 2)}(x ${h >= 0 ? '−' : '+'} ${fmt(Math.abs(h), 1)})² ${k >= 0 ? '+' : '−'} ${fmt(Math.abs(k), 1)}`, W * 0.74, H * 0.1, { size: 14, weight: 700, color: C('acc'), mono: true });
     });
     const mk = (label, key, min, max, step) => {
@@ -2599,7 +2599,7 @@ regModule({
       });
       return s;
     };
-    M.ctls = { a: mk('a 开口', 'a', -3, 3, 0.25), h: mk('h 左右', 'h', -5, 5, 0.5), k: mk('k 上下', 'k', -4, 4, 0.5) };
+    M.ctls = { a: mk('Bukaan a', 'a', -3, 3, 0.25), h: mk('Geser h', 'h', -5, 5, 0.5), k: mk('Geser k', 'k', -4, 4, 0.5) };
     M.drag(
       (x, y) => {
         const A = g.axes(axesOpt());
@@ -2627,11 +2627,11 @@ regModule({
     function sync() {
       const { a, h, k } = S;
       M.hud([
-        { t: `顶点 (${fmt(h, 1)}, ${fmt(k, 1)})`, c: 'acc' },
-        { t: a > 0 ? '开口向上 ∪' : '开口向下 ∩', c: a > 0 ? 'good' : 'bad' },
-        { t: `${a > 0 ? '最小值' : '最大值'} = ${fmt(k, 1)}` },
+        { t: `Puncak (${fmt(h, 1)}, ${fmt(k, 1)})`, c: 'acc' },
+        { t: a > 0 ? 'Terbuka ke atas ∪' : 'Terbuka ke bawah ∩', c: a > 0 ? 'good' : 'bad' },
+        { t: `${a > 0 ? 'Nilai minimum' : 'Nilai maksimum'} = ${fmt(k, 1)}` },
       ]);
-      M.readout(`一般式：y = ${fmt(a, 2)}x² ${-2 * a * h >= 0 ? '+' : '−'} ${fmt(Math.abs(2 * a * h), 2)}x ${a * h * h + k >= 0 ? '+' : '−'} ${fmt(Math.abs(a * h * h + k), 2)}<br>b = −2ah = ${fmt(-2 * a * h, 2)}，c = ah²+k = ${fmt(a * h * h + k, 2)}`);
+      M.readout(`Bentuk umum: y = ${fmt(a, 2)}x² ${-2 * a * h >= 0 ? '+' : '−'} ${fmt(Math.abs(2 * a * h), 2)}x ${a * h * h + k >= 0 ? '+' : '−'} ${fmt(Math.abs(a * h * h + k), 2)}<br>b = −2ah = ${fmt(-2 * a * h, 2)}, c = ah²+k = ${fmt(a * h * h + k, 2)}`);
     }
     M.sync = sync; sync();
   },
@@ -2646,16 +2646,16 @@ regModule({
   },
 });
 
-/* ---------------- G9·03 反比例函数 · x·y 不变 ---------------- */
+/* ---------------- G9·03 Fungsi Perbandingan Berbalik Nilai · x·y Tetap ---------------- */
 regModule({
   id: 'g9-3', grade: 'g9', no: '03',
-  title: '反比例函数 · x·y 永远不变',
-  tags: ['反比例函数', '双曲线', '面积不变'],
-  formula: `y = <span class="fr"><b>k</b><s>x</s></span> (k ≠ 0)，双曲线上任一点 x·y = k<span class="dim">过双曲线上一点向坐标轴作垂线，围成的矩形面积恒为 |k|。</span>`,
-  hook: '面积一定的长方形，长越宽越短——反比例函数就是把「不变」画出来。',
-  vizhint: '滑块改变 k；拖动点 P，矩形面积不变',
-  explain: 'k 决定双曲线在哪两个象限：k>0 在一、三象限，k<0 在二、四象限。拖动曲线上的点 P，它到两轴围出的矩形面积永远等于 |k|——这是反比例函数最漂亮的性质。',
-  tip: '比较双曲线上两点的函数值：先看在哪支（同号），再用「k>0 时，每支上 y 随 x 增大而减小」。',
+  title: 'Perbandingan Berbalik Nilai · x·y Selalu Tetap',
+  tags: ['Berbalik Nilai', 'Hiperbola', 'Luas Tetap'],
+  formula: `y = <span class="fr"><b>k</b><s>x</s></span> (k ≠ 0), untuk setiap titik pada kurva berlaku x·y = k<span class="dim">Tarik garis tegak lurus dari titik pada hiperbola ke kedua sumbu: luas persegi panjangnya selalu |k|.</span>`,
+  hook: 'Persegi panjang dengan luas tetap: makin panjang sisinya, makin pendek lebarnya — fungsi berbalik nilai menggambar "nilai tetap" itu.',
+  vizhint: 'Ubah k dengan slider; seret titik P, luas persegi panjang tetap',
+  explain: 'Tanda k menentukan letak kuadran hiperbola: k>0 di Kuadran I & III, k<0 di Kuadran II & IV. Seret titik P sepanjang kurva, luas persegi panjang yang dibentuknya dengan sumbu koordinat selalu sama dengan |k|.',
+  tip: 'Saat membandingkan nilai fungsi dua titik pada hiperbola, periksa dulu apakah keduanya berada di cabang yang sama; untuk k>0, pada tiap cabang y berkurang saat x bertambah.',
   relate: ['g8-2', 'g9-2'],
   build(M) {
     const S = M.S = { k: 6, px: 2 };
@@ -2665,7 +2665,7 @@ regModule({
       const A = g.axes(axesOpt());
       const { X, Y } = A;
       const k = S.k;
-      /* 双曲线两支 */
+      /* Dua cabang hiperbola */
       for (const sgn of [1, -1]) {
         ctx.save(); ctx.beginPath();
         let st = false;
@@ -2677,7 +2677,7 @@ regModule({
         ctx.strokeStyle = C('acc'); ctx.lineWidth = 2.6; ctx.stroke();
         ctx.restore();
       }
-      /* 点 P 与矩形 */
+      /* Titik P dan persegi panjang */
       const px = Math.abs(S.px) < 0.5 ? 0.5 * Math.sign(S.px || 1) : S.px;
       const py = k / px;
       if (Math.abs(py) <= 6) {
@@ -2717,10 +2717,10 @@ regModule({
       const py = S.k / S.px;
       M.hud([
         { t: `k = ${S.k}`, c: 'acc' },
-        { t: S.k > 0 ? '图像在一、三象限' : '图像在二、四象限' },
+        { t: S.k > 0 ? 'Grafik di Kuadran I & III' : 'Grafik di Kuadran II & IV' },
         { t: `x·y = ${fmt(S.px, 1)}×${fmt(py, 1)} = ${fmt(S.k, 0)}`, c: 'good' },
       ]);
-      M.readout(`P(${fmt(S.px, 2)}, ${fmt(py, 2)})：x·y = <b>${fmt(S.k, 0)}</b> 恒定<br>矩形面积 = |k| = <b>${fmt(Math.abs(S.k), 0)}</b>`);
+      M.readout(`P(${fmt(S.px, 2)}, ${fmt(py, 2)}): x·y = <b>${fmt(S.k, 0)}</b> selalu tetap<br>Luas persegi panjang = |k| = <b>${fmt(Math.abs(S.k), 0)}</b>`);
     }
     M.sync = sync; sync();
   },
@@ -2732,16 +2732,16 @@ regModule({
   },
 });
 
-/* ---------------- G9·04 锐角三角函数 · 比值只认角 ---------------- */
+/* ---------------- G9·04 Trigonometri Sudut Lancip ---------------- */
 regModule({
   id: 'g9-4', grade: 'g9', no: '04',
-  title: '锐角三角函数 · 比值只认角',
-  tags: ['三角函数', '直角三角形', 'sin cos tan'],
-  formula: `sin θ = <span class="fr"><b>对边</b><s>斜边</s></span>&emsp;cos θ = <span class="fr"><b>邻边</b><s>斜边</s></span>&emsp;tan θ = <span class="fr"><b>对边</b><s>邻边</s></span><span class="dim">三角形放大缩小，角不变，比值就不变——比值只认角。</span>`,
-  hook: '影子长度量出金字塔高度——只要角一样，比例就一样，这就是三角函数。',
-  vizhint: '拖动点 C 或滑块改变角度 θ',
-  explain: '点 C 在半圆上移动（直径所对的圆周角恒为 90°）。角 θ 改变时三边长度都变，但对边/斜边等比值只由 θ 决定。注意 30°、45°、60° 三个特殊角的精确值。',
-  tip: '特殊角必须背熟：sin30°=1/2，sin45°=√2/2，sin60°=√3/2；tan45°=1，tan60°=√3。',
+  title: 'Trigonometri Sudut Lancip · Perbandingan Bergantung Sudut',
+  tags: ['Trigonometri', 'Segitiga Siku-siku', 'sin cos tan'],
+  formula: `sin θ = <span class="fr"><b>Depan</b><s>Miring</s></span>&emsp;cos θ = <span class="fr"><b>Samping</b><s>Miring</s></span>&emsp;tan θ = <span class="fr"><b>Depan</b><s>Samping</s></span><span class="dim">Sebesar atau sekecil apa pun segitiganya, selama sudutnya sama, perbandingannya tetap sama.</span>`,
+  hook: 'Mengukur tinggi piramida dari panjang bayangannya — selama sudutnya sama, perbandingannya selalu sama. Itulah trigonometri.',
+  vizhint: 'Seret titik C atau geser slider untuk mengubah sudut θ',
+  explain: 'Titik C bergerak di sepanjang setengah lingkaran (sudut keliling yang menghadap diameter selalu 90°). Saat θ berubah, panjang ketiga sisi ikut berubah, tetapi nilai sin, cos, tan hanya bergantung pada θ. Perhatikan sudut istimewa 30°, 45°, dan 60°.',
+  tip: 'Hafalkan nilai sudut istimewa: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; tan 45° = 1, tan 60° = √3.',
   relate: ['g8-1', 'g9-5'],
   build(M) {
     const S = M.S = { th: 45 };
@@ -2756,31 +2756,31 @@ regModule({
       const th = S.th * RAD, phi = 2 * th;
       const A = [cx - R, cy], B = [cx + R, cy];
       const Cp = [cx + R * Math.cos(phi), cy - R * Math.sin(phi)];
-      /* 半圆 */
+      /* Setengah lingkaran */
       g.arc(cx, cy, R, Math.PI, 0, { color: C('ink3'), w: 1.3, dash: [4, 5], ccw: true });
-      /* 三边：对边红、邻边绿、斜边蓝 */
+      /* Tiga sisi: depan merah, samping hijau, miring biru */
       g.line(A[0], A[1], Cp[0], Cp[1], { color: C('green'), w: 3.5 });
       g.line(Cp[0], Cp[1], B[0], B[1], { color: C('red'), w: 3.5 });
       g.line(A[0], A[1], B[0], B[1], { color: C('blue'), w: 3.5 });
       g.rightAngle(Cp[0], Cp[1], A[0] - Cp[0], A[1] - Cp[1], B[0] - Cp[0], B[1] - Cp[1], 13);
-      /* 角 θ */
+      /* Sudut θ */
       g.arc(A[0], A[1], 34, 0, -th, { color: C('acc'), w: 3, ccw: true });
       g.text(`θ=${fmt(S.th, 0)}°`, A[0] + 52 * Math.cos(th / 2), A[1] - 52 * Math.sin(th / 2), { size: 13, weight: 700, color: C('acc'), mono: true });
-      /* 边标签 */
-      g.text('邻边', (A[0] + Cp[0]) / 2 - 22, (A[1] + Cp[1]) / 2 - 8, { size: 12, weight: 600, color: C('green') });
-      g.text('对边', (Cp[0] + B[0]) / 2 + 26, (Cp[1] + B[1]) / 2 - 6, { size: 12, weight: 600, color: C('red') });
-      g.text('斜边', (A[0] + B[0]) / 2, cy + 18, { size: 12, weight: 600, color: C('blue') });
+      /* Label sisi */
+      g.text('Samping', (A[0] + Cp[0]) / 2 - 26, (A[1] + Cp[1]) / 2 - 8, { size: 12, weight: 600, color: C('green') });
+      g.text('Depan', (Cp[0] + B[0]) / 2 + 28, (Cp[1] + B[1]) / 2 - 6, { size: 12, weight: 600, color: C('red') });
+      g.text('Miring', (A[0] + B[0]) / 2, cy + 18, { size: 12, weight: 600, color: C('blue') });
       g.dot(Cp[0], Cp[1], { r: 9, color: C('acc'), halo: true });
       [['A', A], ['B', B], ['C', Cp]].forEach(([n, P]) => g.text(n, P[0] + (P === B ? 14 : P === A ? -14 : 0), P[1] + (P === Cp ? -14 : 4), { size: 12.5, weight: 700, color: C('ink2') }));
-      /* 特殊角刻度 */
+      /* Penanda sudut istimewa */
       [30, 45, 60].forEach(sp => {
         const pp = 2 * sp * RAD;
         const x = cx + R * Math.cos(pp), y = cy - R * Math.sin(pp);
         g.circle(x, y, 3.5, { color: Math.abs(S.th - sp) < 2 ? C('amber') : C('line2'), fill: Math.abs(S.th - sp) < 2 ? C('amber') : C('card'), w: 1.5 });
-        if (Math.abs(S.th - sp) < 2) g.text(`${sp}° 特殊角`, x, y - 16, { size: 11, weight: 600, color: C('amber') });
+        if (Math.abs(S.th - sp) < 2) g.text(`Sudut istimewa ${sp}°`, x, y - 16, { size: 11, weight: 600, color: C('amber') });
       });
     });
-    const st = M.slider({ label: '角度 θ', min: 10, max: 80, step: 1, value: 45, fmt: v => v + '°' });
+    const st = M.slider({ label: 'Sudut θ', min: 10, max: 80, step: 1, value: 45, fmt: v => v + '°' });
     st.input.addEventListener('input', () => { S.th = st.val; sync(); });
     M.ctls = { st };
     M.drag(
@@ -2804,7 +2804,7 @@ regModule({
         { t: `cos ${S.th}° = ${fmt(Math.cos(th), 3)}`, c: 'good' },
         { t: `tan ${S.th}° = ${fmt(Math.tan(th), 3)}` },
       ]);
-      M.readout(`对边/斜边 = <b>${fmt(Math.sin(th), 3)}</b><br>邻边/斜边 = <b>${fmt(Math.cos(th), 3)}</b><br>对边/邻边 = <b>${fmt(Math.tan(th), 3)}</b><br>sin²θ + cos²θ = <b class="ok">1</b>`);
+      M.readout(`Depan/Miring = <b>${fmt(Math.sin(th), 3)}</b><br>Samping/Miring = <b>${fmt(Math.cos(th), 3)}</b><br>Depan/Samping = <b>${fmt(Math.tan(th), 3)}</b><br>sin²θ + cos²θ = <b class="ok">1</b>`);
     }
     M.sync = sync; sync();
   },
@@ -2812,22 +2812,22 @@ regModule({
   random(M) { M.S.th = pick([30, 45, 60, randInt(12, 78)]); M.ctls.st.set(M.S.th); M.sync(); },
 });
 /* ================================================================
-   初三模块（下）：圆周角定理 / 直线与圆 / 扇形弧长 / 概率骰子实验室
+   Modul Kelas 9 (B): Sudut Keliling / Garis & Lingkaran / Juring / Lab Peluang Dadu
    ================================================================ */
 
-/* ---------------- G9·05 圆周角定理 ---------------- */
+/* ---------------- G9·05 Teorema Sudut Keliling ---------------- */
 regModule({
   id: 'g9-5', grade: 'g9', no: '05',
-  title: '圆周角定理 · 站在弧上看世界',
-  tags: ['圆', '圆周角', '圆心角'],
-  formula: `同弧所对的圆周角 = 圆心角的一半：∠APB = ½∠AOB<span class="dim">推论：直径所对的圆周角是 90°；同弧所对的圆周角处处相等。</span>`,
-  hook: '足球场底线的射门角：站在同一段弧上的任何位置，看球门的视角都一样大。',
-  vizhint: '拖动 A、B、P 三个点（都在圆上）；试试「AB 为直径」',
-  explain: '圆心角 ∠AOB 和圆周角 ∠APB 对着同一段弧 AB。无论 P 在弧外哪里移动，圆周角永远等于圆心角的一半。把 AB 拖成直径，圆周角立刻变成 90°。',
-  tip: '看到「直径 + 圆上一点」就条件反射：直角。这是圆里最常用的隐含条件。',
+  title: 'Sudut Pusat & Sudut Keliling Lingkaran',
+  tags: ['Lingkaran', 'Sudut Keliling', 'Sudut Pusat'],
+  formula: `Sudut keliling = ½ × sudut pusat yang menghadap busur sama: ∠APB = ½∠AOB<span class="dim">Akibatnya: sudut keliling yang menghadap diameter besarnya 90°; sudut keliling yang menghadap busur sama besarnya selalu sama.</span>`,
+  hook: 'Sudut tembakan bola di garis gawang: dari titik mana pun di busur yang sama, sudut pandang ke gawang selalu sama besar.',
+  vizhint: 'Seret titik A, B, dan P di sepanjang lingkaran; coba tombol "AB Diameter"',
+  explain: 'Sudut pusat ∠AOB dan sudut keliling ∠APB menghadap busur AB yang sama. Di mana pun titik P digeser di luar busur itu, sudut keliling selalu setengah sudut pusat. Saat AB dijadikan diameter, sudut kelilingnya langsung menjadi 90°.',
+  tip: 'Begitu melihat "diameter + titik pada lingkaran", langsung ingat: sudut siku-siku. Ini syarat tersembunyi yang paling sering dipakai pada soal lingkaran.',
   relate: ['g9-6', 'g9-7', 'g8-3'],
   build(M) {
-    const S = M.S = { a: 150, b: 250, p: 20 }; /* 圆周上的角度位置 */
+    const S = M.S = { a: 150, b: 250, p: 20 }; /* Posisi sudut pada keliling lingkaran */
     const g = M.g;
     const geo = () => {
       const W = M.W(), H = M.H();
@@ -2847,7 +2847,7 @@ regModule({
       g.line(B[0], B[1], P[0], P[1], { color: C('blue'), w: 2.2 });
       g.line(cx, cy, A[0], A[1], { color: C('red'), w: 2.2 });
       g.line(cx, cy, B[0], B[1], { color: C('red'), w: 2.2 });
-      /* 角值 */
+      /* Nilai sudut */
       const ang = (V, Q1, Q2) => {
         const a1 = Math.atan2(Q1[1] - V[1], Q1[0] - V[0]);
         const a2 = Math.atan2(Q2[1] - V[1], Q2[0] - V[0]);
@@ -2856,17 +2856,17 @@ regModule({
         return { a1, a2, mag: d };
       };
       const iP = ang(P, A, B), iO = ang([cx, cy], A, B);
-      /* 弧 AB（不含 P 的那段）高亮 */
+      /* Sorot busur AB (yang tidak memuat P) */
       const mid = ((S.a + S.b) / 2) % 360;
       const arcNearP = Math.abs(((mid - S.p) % 360 + 540) % 360 - 180) < 90;
       g.arc(cx, cy, R + 5, S.a * RAD, S.b * RAD, { color: C('amber'), w: 4, ccw: ((S.b - S.a) % 360 + 360) % 360 > 180 });
-      /* 角弧 */
+      /* Busur sudut */
       g.arc(P[0], P[1], 26, iP.a1, iP.a2, { color: C('blue'), w: 2.5 });
       g.arc(cx, cy, 22, iO.a1, iO.a2, { color: C('red'), w: 2.5 });
       const ins = iP.mag / RAD, cen = iO.mag / RAD;
       const shownCen = cen > 180 ? 360 - cen : cen;
-      g.text(`圆周角 ${fmt(ins, 1)}°`, P[0], P[1] + (P[1] > cy ? 26 : -22), { size: 12.5, weight: 700, color: C('blue'), mono: true });
-      g.text(`圆心角 ${fmt(shownCen, 1)}°`, cx, cy + (shownCen > 90 ? R * 0.05 + 34 : 34), { size: 12.5, weight: 700, color: C('red'), mono: true });
+      g.text(`Sudut keliling ${fmt(ins, 1)}°`, P[0], P[1] + (P[1] > cy ? 26 : -22), { size: 12.5, weight: 700, color: C('blue'), mono: true });
+      g.text(`Sudut pusat ${fmt(shownCen, 1)}°`, cx, cy + (shownCen > 90 ? R * 0.05 + 34 : 34), { size: 12.5, weight: 700, color: C('red'), mono: true });
       [['A', A], ['B', B], ['P', P]].forEach(([n, Q]) => {
         g.dot(Q[0], Q[1], { r: 8.5, color: C('acc'), halo: true });
         const dx = Q[0] - cx, dy = Q[1] - cy, L = Math.hypot(dx, dy) || 1;
@@ -2888,9 +2888,9 @@ regModule({
         sync();
       }
     );
-    M.btn('⌀ AB 为直径', () => {
+    M.btn('⌀ AB Diameter', () => {
       S.a = 180; S.b = 0; S.p = 90; sync();
-      M.toast('直径所对的圆周角 = 90°');
+      M.toast('Sudut keliling yang menghadap diameter = 90°');
     });
     function sync() {
       const A = ptAt(S.a), B = ptAt(S.b), P = ptAt(S.p);
@@ -2905,11 +2905,11 @@ regModule({
       let cen = angM([cx, cy], A, B); if (cen > 180) cen = 360 - cen;
       const ok = Math.abs(ins * 2 - cen) < 1.5;
       M.hud([
-        { t: `圆周角 ∠APB = ${fmt(ins, 1)}°`, c: 'acc' },
-        { t: `圆心角 ∠AOB = ${fmt(cen, 1)}°` },
-        { t: ok ? '圆心角 = 2 × 圆周角 ✓' : 'P 在对弧上', c: ok ? 'good' : 'bad' },
+        { t: `Sudut keliling ∠APB = ${fmt(ins, 1)}°`, c: 'acc' },
+        { t: `Sudut pusat ∠AOB = ${fmt(cen, 1)}°` },
+        { t: ok ? 'Sudut pusat = 2 × sudut keliling ✓' : 'P berada di busur lawan', c: ok ? 'good' : 'bad' },
       ]);
-      M.readout(`∠AOB = ${fmt(cen, 1)}°，∠APB = ${fmt(ins, 1)}°<br>∠APB = ½ ∠AOB：${fmt(ins, 1)} × 2 = <b>${fmt(ins * 2, 1)}</b>`);
+      M.readout(`∠AOB = ${fmt(cen, 1)}°, ∠APB = ${fmt(ins, 1)}°<br>∠APB = ½ ∠AOB: ${fmt(ins, 1)} × 2 = <b>${fmt(ins * 2, 1)}</b>`);
     }
     M.sync = sync; sync();
   },
@@ -2921,16 +2921,16 @@ regModule({
   },
 });
 
-/* ---------------- G9·06 直线与圆的位置关系 ---------------- */
+/* ---------------- G9·06 Kedudukan Garis terhadap Lingkaran ---------------- */
 regModule({
   id: 'g9-6', grade: 'g9', no: '06',
-  title: '直线与圆的位置关系',
-  tags: ['圆', '切线', '位置关系'],
-  formula: `设圆心到直线距离为 d，半径为 r：d&gt;r 相离；d=r 相切；d&lt;r 相交<span class="dim">相交时弦长 = 2√(r²−d²)；切线垂直于过切点的半径。</span>`,
-  hook: '太阳落山：从相离到相切再到相交——地平线和太阳就是直线与圆的三种关系。',
-  vizhint: '滑块调节半径 r 与距离 d（也可直接拖动直线）',
-  explain: '比较 d 与 r 就能判定位置关系：d>r 没有公共点（相离），d=r 恰好一个公共点（相切），d<r 有两个公共点（相交）。拖动直线越过圆，观察弦长从 0 变长再变回 0。',
-  tip: '证切线两套路：「有切点连半径，证垂直」；「无切点作垂直，证 d=r」。',
+  title: 'Kedudukan Garis terhadap Lingkaran',
+  tags: ['Lingkaran', 'Garis Singgung', 'Kedudukan'],
+  formula: `Jika jarak pusat ke garis d dan jari-jari r: d&gt;r tidak berpotongan; d=r bersinggungan; d&lt;r berpotongan<span class="dim">Saat berpotongan, panjang tali busur = 2√(r²−d²); garis singgung tegak lurus jari-jari di titik singgung.</span>`,
+  hook: 'Matahari terbenam: dari terpisah, menyinggung, hingga berpotongan — cakrawala dan matahari menggambarkan tiga kedudukan garis dan lingkaran.',
+  vizhint: 'Atur jari-jari r dan jarak d dengan slider (garis juga bisa diseret langsung)',
+  explain: 'Bandingkan d dan r untuk menentukan kedudukannya: d>r tidak ada titik persekutuan (terpisah), d=r tepat satu titik (bersinggungan), d<r ada dua titik (berpotongan). Seret garis melintasi lingkaran dan amati panjang tali busur berubah dari 0, memanjang, lalu kembali ke 0.',
+  tip: 'Dua cara membuktikan garis singgung: "jika titik singgung diketahui, hubungkan dengan jari-jari lalu buktikan tegak lurus"; "jika tidak diketahui, tarik garis tegak lurus lalu buktikan d=r".',
   relate: ['g9-5', 'g9-7', 'g8-1'],
   build(M) {
     const S = M.S = { r: 2.5, d: 1.5 };
@@ -2943,9 +2943,9 @@ regModule({
       g.circle(cx, cy, r, { color: C('acc'), w: 2.5 });
       g.dot(cx, cy, { r: 4.5, color: C('ink2') });
       g.text('O', cx + 10, cy + 14, { size: 12.5, weight: 700, color: C('ink2') });
-      /* 直线 */
+      /* Garis */
       g.line(20, cy - d, W - 20, cy - d, { color: C('blue'), w: 2.5 });
-      /* 垂线段 d */
+      /* Ruas tegak lurus d */
       g.line(cx, cy, cx, cy - d, { color: C('red'), w: 2, dash: [5, 4] });
       g.text(`d = ${fmt(S.d, 2)}`, cx + 16, cy - d / 2, { size: 12.5, weight: 700, color: C('red'), mono: true, align: 'left' });
       g.text(`r = ${fmt(S.r, 2)}`, cx + r * 0.7, cy + r * 0.75, { size: 12.5, weight: 700, color: C('acc'), mono: true });
@@ -2954,10 +2954,10 @@ regModule({
         g.line(cx - half, cy - d, cx + half, cy - d, { color: C('amber'), w: 4 });
         g.dot(cx - half, cy - d, { r: 6, color: C('green'), halo: true, cn: 'green' });
         g.dot(cx + half, cy - d, { r: 6, color: C('green'), halo: true, cn: 'green' });
-        g.text(`弦长 = 2√(r²−d²) = ${fmt(2 * Math.sqrt(S.r * S.r - S.d * S.d), 2)}`, cx, cy - d - 16, { size: 12, weight: 600, color: C('amber'), mono: true });
+        g.text(`Tali busur = 2√(r²−d²) = ${fmt(2 * Math.sqrt(S.r * S.r - S.d * S.d), 2)}`, cx, cy - d - 16, { size: 12, weight: 600, color: C('amber'), mono: true });
       } else if (Math.abs(S.d - S.r) < 0.001) {
         g.dot(cx, cy - d, { r: 7, color: C('green'), halo: true, cn: 'green' });
-        g.text('切点', cx + 20, cy - d - 12, { size: 12, weight: 700, color: C('green') });
+        g.text('Titik singgung', cx + 20, cy - d - 12, { size: 12, weight: 700, color: C('green'), align: 'left' });
         g.rightAngle(cx, cy - d, 20, 0, 0, d, 10, C('green'));
       }
     });
@@ -2966,7 +2966,7 @@ regModule({
       s.input.addEventListener('input', () => { S[key] = s.val; sync(); });
       return s;
     };
-    M.ctls = { r: mk('半径 r', 'r', 0.8, 3.8, 0.1), d: mk('距离 d', 'd', 0, 4.5, 0.1) };
+    M.ctls = { r: mk('Jari-jari r', 'r', 0.8, 3.8, 0.1), d: mk('Jarak d', 'd', 0, 4.5, 0.1) };
     M.drag(
       (x, y) => {
         const { cy } = ctr(), u = U();
@@ -2982,13 +2982,13 @@ regModule({
     function sync() {
       const { r, d } = S;
       let st, cls;
-      if (d > r + 0.001) { st = '相离 · 0 个公共点'; cls = 'bad'; }
-      else if (d < r - 0.001) { st = '相交 · 2 个公共点'; cls = 'good'; }
-      else { st = '相切 · 1 个公共点'; cls = 'acc'; }
+      if (d > r + 0.001) { st = 'Terpisah · 0 titik persekutuan'; cls = 'bad'; }
+      else if (d < r - 0.001) { st = 'Berpotongan · 2 titik persekutuan'; cls = 'good'; }
+      else { st = 'Bersinggungan · 1 titik persekutuan'; cls = 'acc'; }
       M.hud([{ t: `d = ${fmt(d, 1)}` }, { t: `r = ${fmt(r, 1)}` }, { t: st, c: cls }]);
-      M.readout(d > r + 0.001 ? `d = ${fmt(d, 1)} &gt; r = ${fmt(r, 1)} → <b class="bad">相离</b>`
-        : d < r - 0.001 ? `d = ${fmt(d, 1)} &lt; r = ${fmt(r, 1)} → <b class="ok">相交</b>，弦长 ${fmt(2 * Math.sqrt(r * r - d * d), 2)}`
-          : `d = r = ${fmt(r, 1)} → <b>相切</b>，切线 ⊥ 半径`);
+      M.readout(d > r + 0.001 ? `d = ${fmt(d, 1)} &gt; r = ${fmt(r, 1)} → <b class="bad">Tidak berpotongan</b>`
+        : d < r - 0.001 ? `d = ${fmt(d, 1)} &lt; r = ${fmt(r, 1)} → <b class="ok">Berpotongan</b>, tali busur ${fmt(2 * Math.sqrt(r * r - d * d), 2)}`
+          : `d = r = ${fmt(r, 1)} → <b>Bersinggungan</b>, garis singgung ⊥ jari-jari`);
     }
     M.sync = sync; sync();
   },
@@ -2999,46 +2999,46 @@ regModule({
   },
 });
 
-/* ---------------- G9·07 扇形 · 弧长与面积 ---------------- */
+/* ---------------- G9·07 Juring · Panjang Busur & Luas ---------------- */
 regModule({
   id: 'g9-7', grade: 'g9', no: '07',
-  title: '扇形 · 圆的 n/360',
-  tags: ['圆', '弧长', '扇形面积'],
-  play: '扫一遍',
-  formula: `l = <span class="fr"><b>nπr</b><s>180</s></span>&emsp;S = <span class="fr"><b>nπr<sup>2</sup></b><s>360</s></span> = <span class="fr"><b>1</b><s>2</s></span>lr<span class="dim">弧长是圆周长的 n/360，面积是圆面积的 n/360。</span>`,
-  hook: '切披萨：圆心角切得越大，拿到的弧越长、面积越大——比例都是 n/360。',
-  vizhint: '滑块调节半径 r 与圆心角 n；点「扫一遍」看动画',
-  explain: '扇形就是圆的 n/360。弧长 = 圆周长 × n/360，面积 = 圆面积 × n/360。下方那条「拉直的弧」长度等于 l——弧长公式的直观版。',
-  tip: '三个量 r、n、l、S 知二求二；S = ½lr 和三角形面积公式长得像，把弧当「底」、半径当「高」。',
+  title: 'Juring Lingkaran · Bagian n/360 dari Lingkaran',
+  tags: ['Lingkaran', 'Panjang Busur', 'Luas Juring'],
+  play: 'Sapu Juring',
+  formula: `l = <span class="fr"><b>nπr</b><s>180</s></span>&emsp;L = <span class="fr"><b>nπr<sup>2</sup></b><s>360</s></span> = <span class="fr"><b>1</b><s>2</s></span>lr<span class="dim">Panjang busur adalah n/360 keliling lingkaran, luas juring adalah n/360 luas lingkaran.</span>`,
+  hook: 'Memotong pizza: makin besar sudut pusatnya, makin panjang busurnya dan makin luas potongannya — perbandingannya selalu n/360.',
+  vizhint: 'Atur jari-jari r dan sudut pusat n; klik "Sapu Juring" untuk animasi',
+  explain: 'Juring adalah bagian n/360 dari lingkaran. Panjang busur = keliling × n/360, luas juring = luas lingkaran × n/360. Garis merah di bawah adalah busur yang "diluruskan", panjangnya sama dengan l.',
+  tip: 'Dari r, n, l, dan L: jika dua diketahui, dua lainnya bisa dicari. Rumus L = ½lr mirip luas segitiga: busur sebagai "alas", jari-jari sebagai "tinggi".',
   relate: ['g9-6', 'g9-5'],
   build(M) {
-    const S = M.S = { r: 2.5, n: 120, show: 120 }; /* show: 动画中的角度 */
+    const S = M.S = { r: 2.5, n: 120, show: 120 }; /* show: sudut saat animasi */
     const g = M.g;
     M.onRender((ctx, W, H) => {
       const u = Math.min(W, H) / 10.5;
       const cx = W * 0.5, cy = H * 0.42;
       const r = S.r * u, n = S.show;
       g.circle(cx, cy, r, { color: C('ink3'), w: 1.4, dash: [3, 4] });
-      /* 扇形 */
+      /* Juring */
       g.sector(cx, cy, r, -n * RAD, 0, { fill: rgba('acc', .22), stroke: C('acc'), w: 2 });
       g.arc(cx, cy, r, -n * RAD, 0, { color: C('red'), w: 3.5, ccw: true });
       g.arc(cx, cy, 24, -n * RAD, 0, { color: C('amber'), w: 2.5, ccw: true });
       g.text(`${fmt(n, 0)}°`, cx + 40 * Math.cos(n * RAD / 2), cy - 40 * Math.sin(n * RAD / 2), { size: 12.5, weight: 700, color: C('amber'), mono: true });
       g.text(`r = ${fmt(S.r, 1)}`, cx + r * 0.5, cy + 16, { size: 12, color: C('ink2'), mono: true });
-      /* 拉直的弧 */
+      /* Busur yang diluruskan */
       const l = n * Math.PI * S.r / 180;
       const lw = l * u, ly = H * 0.84;
       g.line(cx - lw / 2, ly, cx + lw / 2, ly, { color: C('red'), w: 4 });
       g.line(cx - lw / 2, ly - 6, cx - lw / 2, ly + 6, { color: C('red'), w: 2 });
       g.line(cx + lw / 2, ly - 6, cx + lw / 2, ly + 6, { color: C('red'), w: 2 });
-      g.text(`把弧拉直：l = ${fmt(l, 2)}`, cx, ly - 16, { size: 12.5, weight: 600, color: C('red'), mono: true });
+      g.text(`Busur diluruskan: l = ${fmt(l, 2)}`, cx, ly - 16, { size: 12.5, weight: 600, color: C('red'), mono: true });
     });
     const mk = (label, key, min, max, step, fmv) => {
       const s = M.slider({ label, min, max, step, value: S[key], fmt: fmv });
       s.input.addEventListener('input', () => { S[key] = s.val; S.show = S.n; sync(); });
       return s;
     };
-    M.ctls = { r: mk('半径 r', 'r', 1, 4, 0.5), n: mk('圆心角 n', 'n', 15, 360, 5, v => v + '°') };
+    M.ctls = { r: mk('Jari-jari r', 'r', 1, 4, 0.5), n: mk('Sudut pusat n', 'n', 15, 360, 5, v => v + '°') };
     M.act('play', () => {
       S.show = 0;
       M.anim(1300, e => { S.show = S.n * e; });
@@ -3047,11 +3047,11 @@ regModule({
       const { r, n } = S;
       const l = n * Math.PI * r / 180, area = n * Math.PI * r * r / 360;
       M.hud([
-        { t: `占比 n/360 = ${fmt(n / 360, 3)}`, c: 'acc' },
-        { t: `弧长 l = ${fmt(l, 2)}` },
-        { t: `面积 S = ${fmt(area, 2)}` },
+        { t: `Rasio n/360 = ${fmt(n / 360, 3)}`, c: 'acc' },
+        { t: `Busur l = ${fmt(l, 2)}` },
+        { t: `Luas L = ${fmt(area, 2)}` },
       ]);
-      M.readout(`l = nπr/180 = ${n}×π×${r}/180 ≈ <b>${fmt(l, 2)}</b><br>S = nπr²/360 ≈ <b>${fmt(area, 2)}</b><br>验算：S = ½lr = ½×${fmt(l, 2)}×${r} ≈ <b>${fmt(0.5 * l * r, 2)}</b>`);
+      M.readout(`l = nπr/180 = ${n}×π×${r}/180 ≈ <b>${fmt(l, 2)}</b><br>L = nπr²/360 ≈ <b>${fmt(area, 2)}</b><br>Cek: L = ½lr = ½×${fmt(l, 2)}×${r} ≈ <b>${fmt(0.5 * l * r, 2)}</b>`);
     }
     M.sync = sync; sync();
   },
@@ -3062,25 +3062,25 @@ regModule({
   },
 });
 
-/* ---------------- G9·08 概率 · 掷骰子实验室 ---------------- */
+/* ---------------- G9·08 Peluang · Lab Lempar Dadu ---------------- */
 regModule({
   id: 'g9-8', grade: 'g9', no: '08',
-  title: '概率 · 掷骰子实验室',
-  tags: ['概率', '频率', '大数定律'],
-  play: '连掷 60 次',
-  formula: `P(A) = <span class="fr"><b>事件 A 包含的结果数 m</b><s>所有等可能结果数 n</s></span><span class="dim">大量重复试验中，频率会稳定在概率附近——这就是大数定律。</span>`,
-  hook: '掷一次骰子说不准，掷一万次却出奇地准——随机背后藏着秩序。',
-  vizhint: '点按钮掷骰子，观察频率向概率收敛',
-  explain: '每次掷骰子，六个面等可能出现，概率各为 1/6。掷的次数越多，各点数的频率（柱高）就越贴近虚线 1/6。选择事件后，还能看到事件频率收敛到理论概率。',
-  tip: '频率是「做出来」的，概率是「算出来」的。次数少时频率可能偏离很大，别急着下结论。',
+  title: 'Peluang · Lab Lempar Dadu',
+  tags: ['Peluang', 'Frekuensi Relatif', 'Hukum Bilangan Besar'],
+  play: 'Lempar 60×',
+  formula: `P(A) = <span class="fr"><b>Banyak hasil kejadian A (m)</b><s>Banyak semua hasil (n)</s></span><span class="dim">Pada percobaan berulang dalam jumlah besar, frekuensi relatif akan stabil mendekati peluangnya — inilah Hukum Bilangan Besar.</span>`,
+  hook: 'Satu kali lempar dadu sulit ditebak, tetapi sepuluh ribu kali lemparan hasilnya sangat teratur — di balik keacakan ada keteraturan.',
+  vizhint: 'Klik tombol untuk melempar dadu, amati frekuensi relatif mendekati peluang',
+  explain: 'Setiap lemparan, keenam mata dadu berpeluang sama muncul, masing-masing 1/6. Makin banyak lemparan, frekuensi tiap mata dadu (tinggi batang) makin mendekati garis putus-putus 1/6. Pilih kejadian untuk melihat frekuensi relatifnya mendekati peluang teoretis.',
+  tip: 'Frekuensi relatif diperoleh dari percobaan, peluang diperoleh dari perhitungan. Saat percobaan masih sedikit, frekuensinya bisa sangat berbeda dari peluang — jangan buru-buru menyimpulkan.',
   relate: ['g8-8'],
   build(M) {
     const S = M.S = { counts: [0, 0, 0, 0, 0, 0], shown: [0, 0, 0, 0, 0, 0], N: 0, ev: 0, evHit: 0 };
     const g = M.g;
     const EVENTS = [
-      { t: '掷出 6 点', P: 1 / 6, test: v => v === 6 },
-      { t: '掷出偶数', P: 1 / 2, test: v => v % 2 === 0 },
-      { t: '掷出 ≤ 4', P: 2 / 3, test: v => v <= 4 },
+      { t: 'Muncul mata 6', P: 1 / 6, test: v => v === 6 },
+      { t: 'Muncul mata genap', P: 1 / 2, test: v => v % 2 === 0 },
+      { t: 'Muncul mata ≤ 4', P: 2 / 3, test: v => v <= 4 },
     ];
     const layout = () => {
       const W = M.W(), H = M.H();
@@ -3100,13 +3100,13 @@ regModule({
         g.text(String(i + 1), x + w / 2, baseY + 14, { size: 12.5, weight: 700, color: C('ink2'), mono: true });
         if (v >= 1) g.text(String(Math.round(v)), x + w / 2, baseY - h - 11, { size: 11.5, weight: 600, color: C('ink'), mono: true });
       });
-      /* 期望线 N/6 */
+      /* Garis harapan N/6 */
       if (S.N > 0) {
         const ey = baseY - (S.N / 6) * sc;
         g.line(pad - 10, ey, W - pad + 10, ey, { color: C('red'), w: 2, dash: [7, 5] });
-        g.text(`理论值 N/6 = ${fmt(S.N / 6, 1)}`, W - pad + 8, ey - 12, { size: 11.5, weight: 700, color: C('red'), mono: true, align: 'right' });
+        g.text(`Nilai teoretis N/6 = ${fmt(S.N / 6, 1)}`, W - pad + 8, ey - 12, { size: 11.5, weight: 700, color: C('red'), mono: true, align: 'right' });
       } else {
-        g.text('点右边的按钮开始掷骰子 →', W / 2, (top + baseY) / 2, { size: 13.5, color: C('ink3') });
+        g.text('Klik tombol di atas untuk mulai melempar dadu ↗', W / 2, (top + baseY) / 2, { size: 13.5, color: C('ink3') });
       }
     });
     function roll(n, animate = true) {
@@ -3123,21 +3123,21 @@ regModule({
       else S.shown = target;
       sync();
     }
-    M.btn('🎲 掷 1 次', () => roll(1));
-    M.btn('🎲 掷 10 次', () => roll(10));
+    M.btn('🎲 Lempar 1×', () => roll(1));
+    M.btn('🎲 Lempar 10×', () => roll(10));
     M.act('play', () => roll(60));
     M.seg(EVENTS.map(e => e.t), i => { S.ev = i; S.evHit = 0; sync(); });
     function sync() {
       const E = EVENTS[S.ev];
       const freq = S.N ? S.evHit / S.N : 0;
       M.hud([
-        { t: `总次数 N = ${S.N}`, c: 'acc' },
-        { t: `${E.t}：频率 ${fmt(freq, 3)}` },
-        { t: `概率 P = ${fmt(E.P, 3)}`, c: Math.abs(freq - E.P) < 0.05 && S.N > 30 ? 'good' : '' },
+        { t: `Total lemparan N = ${S.N}`, c: 'acc' },
+        { t: `${E.t}: frekuensi ${fmt(freq, 3)}` },
+        { t: `Peluang P = ${fmt(E.P, 3)}`, c: Math.abs(freq - E.P) < 0.05 && S.N > 30 ? 'good' : '' },
       ]);
       M.readout(S.N
-        ? `事件「${E.t}」发生 ${S.evHit} 次<br>频率 = ${S.evHit}/${S.N} = <b>${fmt(freq, 4)}</b> → 概率 <b>${fmt(E.P, 4)}</b>`
-        : `事件「${E.t}」的理论概率 = <b>${fmt(E.P, 4)}</b>。开始试验，看频率如何收敛。`);
+        ? `Kejadian "${E.t}" terjadi ${S.evHit} kali<br>Frekuensi relatif = ${S.evHit}/${S.N} = <b>${fmt(freq, 4)}</b> → Peluang <b>${fmt(E.P, 4)}</b>`
+        : `Peluang teoretis kejadian "${E.t}" = <b>${fmt(E.P, 4)}</b>. Mulai percobaan dan amati frekuensinya mendekati peluang.`);
     }
     M.sync = sync; sync();
     M.resetState = () => { S.counts = [0, 0, 0, 0, 0, 0]; S.shown = [0, 0, 0, 0, 0, 0]; S.N = 0; S.evHit = 0; };
