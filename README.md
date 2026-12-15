@@ -1,37 +1,31 @@
-# 数形实验室 · 初中数学公式可视化互动学习
+# Lab Visual Matematika · Pembelajaran Interaktif Rumus Matematika SMP
 
-覆盖初一到初三 24 个核心知识模块的数学公式可视化互动学习工具。拖动、滑块、动画，让每个公式都看得见、摸得着。
+Media pembelajaran visual interaktif untuk **24 modul inti matematika SMP (Kelas 7 hingga Kelas 9)**. Geser titik, ubah slider, dan tonton animasi pembuktian agar setiap rumus terlihat nyata dan mudah dipahami.
 
-在线体验：**[https://lianghuang38085.github.io/math-visual-lab/](https://lianghuang38085.github.io/math-visual-lab/)**
+## Fitur Utama
 
-## ✨ 特点
+- **24 Modul Interaktif**, mencakup materi inti matematika SMP Kelas 7, 8, dan 9
+- **Belajar dengan Eksplorasi**: ubah parameter melalui slider, seret titik bangun geometri, dan lihat animasi pembuktian
+- **Dua Tema**: Mode Terang (Lab Putih) dan Mode Gelap (Langit Malam), dapat diganti dengan satu klik
+- **Tanpa Dependensi Eksternal**: aplikasi satu berkas HTML/CSS/JavaScript murni tanpa perlu proses build
+- **Dapat Digunakan Luring**: cukup buka berkas `index.html` langsung di peramban
+- **Progres Tersimpan Lokal**: setiap modul memiliki tombol "Tandai Kuasai" yang tersimpan di peramban
 
-- **24 个可交互知识模块**，完整覆盖初一到初三核心内容
-- **动手学数学**：滑块改参数、拖点变图形、动画演证明
-- **双主题**：实验室白（浅色）/ 深夜星空（深色），一键切换
-- **零外部依赖**：纯 HTML/CSS/JavaScript 单文件，无需构建、无需服务器
-- **离线可用**：下载 `index.html` 用浏览器打开即可使用
-- **学习进度本地保存**：每个模块可「标记掌握」，进度存于浏览器
+## Daftar Modul
 
-## 📚 模块总览
-
-| 年级 | 模块 |
+| Kelas | Modul |
 | --- | --- |
-| 初一（8） | 数轴、有理数加减、绝对值、天平与一元一次方程、角与余补角、平行线三线八角、坐标系对称、方程组 |
-| 初二（8） | 勾股定理、一次函数、三角形内角和、乘法公式面积实验室、平行四边形、多边形内角和、图形变换、数据分析 |
-| 初三（8） | 一元二次方程、二次函数、反比例函数、锐角三角函数、圆周角定理、直线与圆、扇形弧长、概率骰子实验室 |
+| Kelas 7 (8) | Garis Bilangan, Penjumlahan & Pengurangan Bilangan Rasional, Nilai Mutlak, Neraca & Persamaan Linear Satu Variabel, Sudut Berpenyiku & Berpelurus, Garis Sejajar & Sudut Transversal, Bidang Koordinat & Pencerminan, Sistem Persamaan Linear Dua Variabel |
+| Kelas 8 (8) | Teorema Pythagoras, Fungsi Linear, Jumlah Sudut Dalam Segitiga, Lab Luas Rumus Perkalian Aljabar, Jajar Genjang, Jumlah Sudut Dalam Segi-n, Transformasi Geometri, Statistika (Rata-rata & Median) |
+| Kelas 9 (8) | Persamaan Kuadrat & Diskriminan, Fungsi Kuadrat & Titik Puncak, Fungsi Perbandingan Berbalik Nilai, Trigonometri Sudut Lancip, Teorema Sudut Keliling, Kedudukan Garis terhadap Lingkaran, Juring Lingkaran (Busur & Luas), Peluang & Lab Lempar Dadu |
 
-## 🚀 使用方式
+## Cara Menggunakan
 
-1. **在线使用**：直接打开上面的在线链接。
-2. **本地使用**：下载 `index.html`，用任意现代浏览器（Chrome / Edge / Safari / Firefox）打开即可，无需联网。
+1. **Secara Daring**: buka melalui URL Devin App atau GitHub Pages.
+2. **Secara Luring**: unduh berkas `index.html` dan buka menggunakan peramban modern apa pun (Chrome / Edge / Safari / Firefox).
 
-## 🛠 技术说明
+## Informasi Teknis
 
-- 单文件应用：HTML + CSS + JavaScript，无任何外部库或 CDN
-- 响应式布局，适配手机 / 平板 / 电脑
-- 所有图形均使用浏览器原生绘图能力（Canvas / SVG）实时渲染
-
-## 📄 部署
-
-本仓库已配置 GitHub Pages，推送到 `main` 分支后即可自动发布。
+- Aplikasi satu berkas: HTML + CSS + JavaScript murni tanpa pustaka eksternal atau CDN
+- Tata letak responsif, mendukung ponsel, tablet, dan komputer
+- Seluruh grafik dan animasi dirender secara langsung menggunakan Canvas / SVG bawaan peramban
