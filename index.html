@@ -768,7 +768,8 @@ function relateChips(def) {
 function mountModule(def) {
   if (def._mounted) return def._M;
   const sec = document.createElement('section');
-  sec.className = 'mod'; sec.id = 'm-' + def.id;
+  const isDone = Progress.isDone(def.id);
+  sec.className = Progress.isSeen(def.id) ? 'mod seen' : 'mod'; sec.id = 'm-' + def.id;
   sec.dataset.grade = def.grade;
   sec.style.setProperty('--acc', `var(--${def.grade})`);
   sec.style.setProperty('--acc-t', `var(--${def.grade}-t)`);
@@ -777,7 +778,7 @@ function mountModule(def) {
     <span class="mod-no">${def.grade.toUpperCase()}·${def.no}</span>
     <h3>${def.title}</h3>
     <span class="mod-tags">${def.tags.map(t => `<span class="mtag">${t}</span>`).join('')}</span>
-    <button class="master-btn" data-id="${def.id}">○ Tandai Kuasai</button>
+    <button class="master-btn${isDone ? ' on' : ''}" data-id="${def.id}">${isDone ? '✓ Dikuasai' : '○ Tandai Kuasai'}</button>
   </header>
   <p class="hook">${def.hook}</p>
   <div class="mod-body">
@@ -1132,7 +1133,7 @@ regModule({
         g.text(`A(${fmt(a, 1)})`, X(a), y - 24, { size: 13, weight: 700, color: C('blue'), mono: true });
         g.text(`A′(${fmt(-a, 1)})`, X(-a), y - 24, { size: 13, weight: 700, color: C('green'), mono: true });
         g.badge(`${fmt(a, 1)} + (${fmt(-a, 1)}) = 0`, W / 2, y - 66, { color: C('acc'), border: C('acc') });
-        g.text('Jarak ke titik nol sama', X(a / 2 * 0) + (X(a) + X(-a)) / 2, y + 40, { size: 12, color: C('ink2') });
+        g.text('Jarak ke titik nol sama', X(0), y + 40, { size: 12, color: C('ink2') });
       }
     });
     M.seg(['Bandingkan', 'Lawan Bilangan'], i => { S.mode = i; M.redraw(); syncHud(); });
