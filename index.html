@@ -69,7 +69,7 @@ html[data-theme="dark"]{
   --sh-2:0 2px 6px rgba(0,0,0,.45),0 14px 34px rgba(0,0,0,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topbar-h,86px)}
 body{
   font-family:var(--body);background:var(--bg);color:var(--ink);
   line-height:1.65;-webkit-font-smoothing:antialiased;
@@ -1048,6 +1048,13 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('themechange', () => {
     for (const m of MODULES) if (m._M) m._M.redraw();
   });
+  const topbar = $('.topbar');
+  if (topbar) {
+    const syncTopbar = () => document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight + 16}px`);
+    syncTopbar();
+    if (window.ResizeObserver) new ResizeObserver(syncTopbar).observe(topbar);
+    window.addEventListener('resize', syncTopbar);
+  }
   window.addEventListener('hashchange', applyHash);
   if (location.hash) setTimeout(applyHash, 80);
   if (location.search.includes('selftest=1')) setTimeout(window.__selftest, 120);
